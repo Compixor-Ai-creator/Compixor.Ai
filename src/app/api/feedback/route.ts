@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
-import { getSupabase } from '@/lib/supabase';
+import { getSupabase, getSupabaseAdmin } from '@/lib/supabase';
+import { isValidSameOrigin } from '@/lib/csrf';
 
 export const dynamic = 'force-dynamic';
 
@@ -106,6 +107,10 @@ export async function GET() {
  * Validates submission, executes honeypot & rate limit checks, and saves feedback.
  */
 export async function POST(request: Request) {
+  if (!isValidSameOrigin(request)) {
+    return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+  }
+
   let body: any;
   try {
     body = await request.json();
@@ -180,7 +185,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = getSupabase();
+  const supabase = getSupabaseAdmin();
 
   // Fail loudly in production if Supabase is unavailable/unconfigured
   if (!supabase && process.env.NODE_ENV === 'production') {

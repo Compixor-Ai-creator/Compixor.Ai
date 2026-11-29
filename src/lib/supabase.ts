@@ -12,25 +12,50 @@ export interface FeedbackRecord {
 }
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || '';
-const supabaseKey =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+const supabaseAnonKey =
   process.env.SUPABASE_ANON_KEY ||
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
   '';
+const supabaseServiceKey =
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  supabaseAnonKey;
 
-let supabaseClient: SupabaseClient | null = null;
+let supabaseAnonClient: SupabaseClient | null = null;
+let supabaseAdminClient: SupabaseClient | null = null;
 
+/**
+ * Public/least-privilege Supabase client using the anon key (respects RLS).
+ */
 export function getSupabase(): SupabaseClient | null {
-  if (!supabaseUrl || !supabaseKey) {
+  if (!supabaseUrl || !supabaseAnonKey) {
     return null;
   }
-  if (!supabaseClient) {
-    supabaseClient = createClient(supabaseUrl, supabaseKey, {
+  if (!supabaseAnonClient) {
+    supabaseAnonClient = createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
       },
     });
   }
-  return supabaseClient;
+  return supabaseAnonClient;
+}
+
+/**
+ * Privileged server-only Supabase client using SUPABASE_SERVICE_ROLE_KEY.
+ * Use strictly in authenticated admin routes or server-side rate-limit/insert paths.
+ */
+export function getSupabaseAdmin(): SupabaseClient | null {
+  if (!supabaseUrl || !supabaseServiceKey) {
+    return null;
+  }
+  if (!supabaseAdminClient) {
+    supabaseAdminClient = createClient(supabaseUrl, supabaseServiceKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+  }
+  return supabaseAdminClient;
 }

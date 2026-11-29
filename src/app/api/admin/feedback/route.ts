@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { verifyAdminToken, COOKIE_NAME } from '@/lib/adminAuth';
-import { getSupabase } from '@/lib/supabase';
+import { isValidSameOrigin } from '@/lib/csrf';
+import { getSupabaseAdmin } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
 
-  const supabase = getSupabase();
+  const supabase = getSupabaseAdmin();
   if (!supabase) {
     return NextResponse.json({ error: 'Database not configured.' }, { status: 503 });
   }
@@ -58,11 +59,14 @@ export async function GET(request: Request) {
  * Approves a feedback item: updates status to 'approved'.
  */
 export async function PATCH(request: Request) {
+  if (!isValidSameOrigin(request)) {
+    return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+  }
   if (!checkAuth(request)) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
 
-  const supabase = getSupabase();
+  const supabase = getSupabaseAdmin();
   if (!supabase) {
     return NextResponse.json({ error: 'Database not configured.' }, { status: 503 });
   }
@@ -102,11 +106,14 @@ export async function PATCH(request: Request) {
  * Permanently deletes a feedback item.
  */
 export async function DELETE(request: Request) {
+  if (!isValidSameOrigin(request)) {
+    return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+  }
   if (!checkAuth(request)) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
 
-  const supabase = getSupabase();
+  const supabase = getSupabaseAdmin();
   if (!supabase) {
     return NextResponse.json({ error: 'Database not configured.' }, { status: 503 });
   }

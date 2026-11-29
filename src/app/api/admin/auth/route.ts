@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { signAdminToken, verifyAdminToken, COOKIE_NAME, SESSION_MAX_AGE } from '@/lib/adminAuth';
+import { isValidSameOrigin } from '@/lib/csrf';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,6 +64,10 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!isValidSameOrigin(request)) {
+    return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+  }
+
   const clientIp = getClientIp(request);
   const { allowed, retryAfterSeconds } = checkRateLimit(clientIp);
 
@@ -127,7 +132,11 @@ export async function POST(request: Request) {
   return response;
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  if (!isValidSameOrigin(request)) {
+    return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+  }
+
   const response = NextResponse.json({ success: true, message: 'Logged out successfully.' });
   response.cookies.set({
     name: COOKIE_NAME,

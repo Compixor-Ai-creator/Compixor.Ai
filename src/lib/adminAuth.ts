@@ -4,12 +4,22 @@ import { cookies } from 'next/headers';
 const COOKIE_NAME = 'compixor_admin_session';
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60; // 7 days in seconds
 
-function getSecret(): string {
-  const secret = process.env.ADMIN_PASSWORD;
-  if (!secret || secret.trim() === '') {
-    throw new Error('CRITICAL: ADMIN_PASSWORD environment variable is not set.');
+function getSecret(): Buffer {
+  const sessionSecret = process.env.ADMIN_SESSION_SECRET;
+  if (sessionSecret && sessionSecret.trim() !== '') {
+    return Buffer.from(sessionSecret, 'utf-8');
   }
-  return secret;
+
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword || adminPassword.trim() === '') {
+    throw new Error('CRITICAL: ADMIN_SESSION_SECRET or ADMIN_PASSWORD environment variable must be set.');
+  }
+
+  // Domain-separated key derivation so raw ADMIN_PASSWORD is never used directly as the HMAC key.
+  return crypto
+    .createHmac('sha256', 'compixor-admin-session-key-derivation-v1')
+    .update(adminPassword)
+    .digest();
 }
 
 export function signAdminToken(): string {
@@ -35,10 +45,11 @@ export function verifyAdminToken(token: string | undefined | null): boolean {
     const secret = getSecret();
     const expectedSignature = crypto.createHmac('sha256', secret).update(timestampStr).digest('hex');
 
-    return crypto.timingSafeEqual(
-      Buffer.from(providedSignature, 'utf-8'),
-      Buffer.from(expectedSignature, 'utf-8')
-    );
+    const providedBuf = Buffer.from(providedSignature, 'utf-8');
+    const expectedBuf = Buffer.from(expectedSignature, 'utf-8');
+    if (providedBuf.length !== expectedBuf.length) return false;
+
+    return crypto.timingSafeEqual(providedBuf, expectedBuf);
   } catch (err) {
     console.error('[AdminAuth Verify Exception]', err);
     return false;

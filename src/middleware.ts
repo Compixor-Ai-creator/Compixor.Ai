@@ -17,7 +17,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  const requestId = request.headers.get('x-request-id') || crypto.randomUUID();
+  response.headers.set('X-Request-ID', requestId);
+  return response;
 }
 
 export const matcher = [
