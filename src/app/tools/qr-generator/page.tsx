@@ -1,6 +1,7 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import ToolSeoSection from '@/components/ToolSeoSection';
+import ToolGuideLink from '@/components/ToolGuideLink';
 import QrGeneratorSkeleton from './QrGeneratorSkeleton';
 const QrGeneratorPreviewMockup = dynamic(
   () => import('@/components/VisualProofMockup').then((m) => m.QrGeneratorPreviewMockup),
@@ -482,6 +483,7 @@ export default function QrGeneratorPage() {
       <QrGeneratorPreviewMockup />
 
       <ToolSeoSection toolSlug="qr-generator" />
+      <ToolGuideLink toolHref="/tools/qr-generator" />
     </div>
   );
 }

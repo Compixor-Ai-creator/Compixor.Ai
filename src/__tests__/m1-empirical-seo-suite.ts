@@ -74,12 +74,12 @@ test('2. Blog Page Schemas: BlogPosting, HowTo (5 steps), FAQPage (12 informatio
   assert.ok(blog, 'Blog post with canonical slug exists');
 
   // Dates
-  assert.strictEqual(blog.datePublished, '2025-01-15T00:00:00.000Z', 'datePublished is 2025-01-15T00:00:00.000Z');
-  assert.strictEqual(blog.dateModified, '2025-10-31T00:00:00.000Z', 'dateModified is 2025-10-31T00:00:00.000Z');
+  assert.strictEqual(blog.datePublished, '2026-10-03T15:01:04.000Z', 'datePublished is 2026-10-03T15:01:04.000Z');
+  assert.strictEqual(blog.dateModified, '2026-11-03T10:07:44.000Z', 'dateModified is 2026-11-03T10:07:44.000Z');
 
   // Blog content & metadata
   assert.strictEqual(blog.title, 'How to Set Full DP on WhatsApp Without Cropping (Tested Guide)');
-  assert.strictEqual(blog.metaTitle, 'How to Set Full DP on WhatsApp Without Cropping (2026 Guide)');
+  assert.strictEqual(blog.metaTitle, 'Set Full DP on WhatsApp Without Cropping');
   assert.ok(blog.metaDescription.startsWith('Learn how to set full DP on WhatsApp without cropping'));
 
   // HowTo Steps (5 steps)

@@ -1,4 +1,5 @@
 import ToolSeoSection from "@/components/ToolSeoSection";
+import ToolGuideLink from "@/components/ToolGuideLink";
 import React from 'react';
 import PdfWatermarkClient from '@/components/PdfWatermarkClient';
 import ToolFeedback from '@/components/ToolFeedback';
@@ -111,6 +112,7 @@ export default function AddWatermarkPage() {
       <ToolFeedback toolName="add-watermark" />
 
       <ToolSeoSection toolSlug="add-watermark" />
+      <ToolGuideLink toolHref="/tools/add-watermark" />
     </div>
   );
 }

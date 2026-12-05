@@ -1,4 +1,5 @@
 import ToolSeoSection from "@/components/ToolSeoSection";
+import ToolGuideLink from "@/components/ToolGuideLink";
 import React from 'react';
 import PdfWatermarkClient from '@/components/PdfWatermarkClient';
 import ToolFeedback from '@/components/ToolFeedback';
@@ -112,6 +113,7 @@ export default function RemoveWatermarkPage() {
       <ToolFeedback toolName="remove-watermark" />
 
       <ToolSeoSection toolSlug="remove-watermark" />
+      <ToolGuideLink toolHref="/tools/remove-watermark" />
     </div>
   );
 }

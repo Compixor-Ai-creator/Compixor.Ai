@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback, useRef } from 'react';
 import ToolSeoSection from '@/components/ToolSeoSection';
+import ToolGuideLink from '@/components/ToolGuideLink';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FileText,
@@ -705,6 +706,7 @@ export default function PdfToWordPage() {
 
       {/* ── Comprehensive Tool Intro, How-To, Features, FAQs & Internal Linking ── */}
       <ToolSeoSection toolSlug="pdf-to-word" />
+      <ToolGuideLink toolHref="/tools/pdf-to-word" />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import ToolSeoSection from "@/components/ToolSeoSection";
+import ToolGuideLink from "@/components/ToolGuideLink";
 
 import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -791,6 +792,7 @@ export default function WordCompressorPage() {
       </section>
 
       <ToolSeoSection toolSlug="word-compressor" />
+      <ToolGuideLink toolHref="/tools/word-compressor" />
     </div>
   );
 }

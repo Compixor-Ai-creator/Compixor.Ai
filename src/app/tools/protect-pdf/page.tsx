@@ -1,4 +1,5 @@
 import ToolSeoSection from "@/components/ToolSeoSection";
+import ToolGuideLink from "@/components/ToolGuideLink";
 import React from 'react';
 import ProtectPdfClient from '@/components/ProtectPdfClient';
 import { Shield, Lock, FileCheck, KeyRound, Cpu, EyeOff, Sparkles, CheckCircle2 } from 'lucide-react';
@@ -185,6 +186,7 @@ export default function ProtectPdfPage() {
         </section>
 
         <ToolSeoSection toolSlug="protect-pdf" />
+        <ToolGuideLink toolHref="/tools/protect-pdf" />
       </div>
     </div>
   );

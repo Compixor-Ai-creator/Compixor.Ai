@@ -1938,8 +1938,8 @@ export function getHomepageSchemas(): Record<string, any>[] {
     isPartOf: { '@id': `${BASE_URL}/#website` },
     author: { '@id': `${BASE_URL}/#author` },
     publisher: { '@id': `${BASE_URL}/#organization` },
-    datePublished: '2025-01-15T00:00:00Z',
-    dateModified: '2025-10-31T13:43:48Z',
+    datePublished: '2026-09-07T14:44:01Z',
+    dateModified: '2026-11-28T12:41:07Z',
     inLanguage: 'en',
     speakable: {
       '@type': 'SpeakableSpecification',

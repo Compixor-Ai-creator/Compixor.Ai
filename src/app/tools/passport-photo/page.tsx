@@ -4,6 +4,7 @@ import { Check, ShieldCheck, Sparkles, ArrowRight, Printer, AlertTriangle } from
 import PassportPhotoClient from './passport-photo-client';
 import { standardPresets } from './presets';
 import ToolSeoSection from '@/components/ToolSeoSection';
+import ToolGuideLink from '@/components/ToolGuideLink';
 
 // Metadata and schemas handled authoritatively in layout.tsx via seoConfig
 
@@ -484,6 +485,7 @@ export default function PassportPhotoPage() {
 
         {/* Previous Rich SEO Section & FAQs */}
         <ToolSeoSection toolSlug="passport-photo" />
+        <ToolGuideLink toolHref="/tools/passport-photo" />
       </section>
     </>
   );

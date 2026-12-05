@@ -1,6 +1,7 @@
 'use client';
 
 import ToolSeoSection from "@/components/ToolSeoSection";
+import ToolGuideLink from "@/components/ToolGuideLink";
 import CxSelect from '@/components/ui/CxSelect';
 
 import Link from 'next/link';
@@ -1961,7 +1962,7 @@ export default function FullDpMakerPage() {
                 How to Set Full DP Without Cropping
               </h4>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
-                Detailed 2026 walkthrough with safe-zone calculations, 3 tested methods, and compression avoidance tips.
+                Detailed walkthrough with safe-zone calculations, 3 tested methods, and compression avoidance tips.
               </p>
             </Link>
 
@@ -2052,6 +2053,7 @@ export default function FullDpMakerPage() {
       <RelatedTools currentTool="full-dp-maker" />
 
       <ToolSeoSection toolSlug="full-dp-maker" />
+      <ToolGuideLink toolHref="/tools/full-dp-maker" />
     </div>
   );
 }

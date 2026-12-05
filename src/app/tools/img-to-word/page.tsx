@@ -24,6 +24,7 @@ import { toast } from 'sonner';
 import FileDropZone from '@/components/FileDropZone';
 import DropAnywhere from '@/components/DropAnywhere';
 import ToolSeoSection from '@/components/ToolSeoSection';
+import ToolGuideLink from '@/components/ToolGuideLink';
 import ToolFeedback from '@/components/ToolFeedback';
 import { incrementFilesDone } from '@/lib/feedbackCounter';
 import { ImgToWordPreviewMockup } from '@/components/VisualProofMockup';
@@ -896,6 +897,7 @@ export default function ImgToWordPage() {
 
       {/* ── SEO Section (HowTo Victory + FAQs) ── */}
       <ToolSeoSection toolSlug="img-to-word" />
+      <ToolGuideLink toolHref="/tools/img-to-word" />
     </div>
   );
 }

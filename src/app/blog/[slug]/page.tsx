@@ -100,7 +100,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = blog.canonicalUrl || `${SITE_URL}/blog/${blog.slug}`;
-  const publishedAt = blog.publishedAt || blog.datePublished || '2025-10-18T00:00:00.000Z';
+  const publishedAt = blog.publishedAt || blog.datePublished;
+  if (!publishedAt) {
+    throw new Error(`Missing publishedAt for blog post: ${blog.slug}`);
+  }
   const updatedAt = blog.updatedAt || blog.dateModified || publishedAt;
 
   return {
@@ -134,7 +137,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             ? `${SITE_URL}${blog.thumbnail}`
             : `${SITE_URL}/brand/logo-512.png`,
           width: 1200,
-          height: 630,
+          height: blog.thumbnail === '/blog/pdf-watermark-hero.webp' ? 669 : 675,
           alt: blog.title,
         },
       ],
@@ -162,7 +165,10 @@ export default function BlogPostPage({ params }: PageProps) {
   const IconComponent = iconMap[blog.icon] || FileText;
   const relatedArticles = getRelatedBlogs(blog.slug, 11);
   const canonicalUrl = blog.canonicalUrl || `${SITE_URL}/blog/${blog.slug}`;
-  const publishedAt = blog.publishedAt || blog.datePublished || '2025-10-18T00:00:00.000Z';
+  const publishedAt = blog.publishedAt || blog.datePublished;
+  if (!publishedAt) {
+    throw new Error(`Missing publishedAt for blog post: ${blog.slug}`);
+  }
   const updatedAt = blog.updatedAt || blog.dateModified || publishedAt;
   const companionSlug = COMPANION_GUIDE_SLUGS[blog.slug];
   const companionGuide = companionSlug ? getBlogBySlug(companionSlug) : undefined;

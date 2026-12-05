@@ -52,10 +52,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...blogsData.map((blog) => ({
       url: `${baseUrl}/blog/${blog.slug}`,
-      lastModified: blog.dateModified
-        ? new Date(blog.dateModified)
-        : blog.datePublished
-          ? new Date(blog.datePublished)
+      lastModified: blog.updatedAt
+        ? new Date(blog.updatedAt)
+        : blog.publishedAt
+          ? new Date(blog.publishedAt)
           : siteBuildDate,
       changeFrequency: 'weekly' as const,
       priority: 0.85,

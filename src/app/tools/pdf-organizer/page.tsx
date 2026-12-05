@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import PdfOrganizerClient from './pdf-organizer-client';
+import ToolGuideLink from '@/components/ToolGuideLink';
 
 function OrganizerClientWrapper({
   searchParams,
@@ -16,8 +17,13 @@ export default function PdfOrganizerPage({
   searchParams?: { tab?: string };
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen" />}>
-      <OrganizerClientWrapper searchParams={searchParams} />
-    </Suspense>
+    <>
+      <Suspense fallback={<div className="min-h-screen" />}>
+        <OrganizerClientWrapper searchParams={searchParams} />
+      </Suspense>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <ToolGuideLink toolHref="/tools/pdf-organizer" />
+      </div>
+    </>
   );
 }

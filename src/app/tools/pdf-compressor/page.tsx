@@ -1,6 +1,7 @@
 'use client';
 
 import ToolSeoSection from "@/components/ToolSeoSection";
+import ToolGuideLink from "@/components/ToolGuideLink";
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
@@ -1591,6 +1592,7 @@ export default function PdfCompressorPage() {
       <PdfCompressorPreviewMockup />
 
       <ToolSeoSection toolSlug="pdf-compressor" />
+      <ToolGuideLink toolHref="/tools/pdf-compressor" />
     </div>
   );
 }
