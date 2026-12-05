@@ -131,12 +131,12 @@ const homeFaqs = [
   {
     id: 'what-is-compixor-faq',
     q: 'What is Compixor and how does it work?',
-    a: 'Compixor is a free web toolkit that lets you fix, merge, shrink, and change PDF, Word, and photo files right in your browser. 9 core tools run directly on your own device with zero uploads, while specialized utilities process securely over HTTPS with zero permanent file storage.',
+    a: 'Compixor is a free web toolkit that lets you fix, merge, shrink, and change PDF, Word, and photo files right in your browser. 9 core tools run directly on your own device with zero uploads, while specialized utilities are sent over encrypted HTTPS to our server for processing.',
   },
   {
     id: 'are-files-safe-faq',
     q: 'Are my PDF and Word files safe from data leaks?',
-    a: 'Yes, your files stay safe and private. For our 9 client-side tools, files never leave your device and execute locally in browser RAM. For our 3 server-assisted utilities (PDF to Word, Image to Word, and Passport Photo), data is processed over encrypted HTTPS and not stored; deleted right after processing.',
+    a: 'Yes, your files stay safe and private. For our 9 client-side tools, files never leave your device and execute locally in browser RAM. For our 3 server-assisted utilities (PDF to Word, Image to Word, and Passport Photo), files are sent over encrypted HTTPS to our server for processing.',
   },
   {
     id: 'what-tools-are-free-faq',
@@ -161,7 +161,7 @@ const homeFaqs = [
   {
     id: 'can-i-work-offline-faq',
     q: 'Can I edit my PDF and photo files without web access?',
-    a: 'Yes, once the page loads in your web browser, our 9 client-side tools (including PDF merge, split, compress, watermark, and DP maker) run locally on your device without internet access. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo) require a quick secure connection to process without storing anything.',
+    a: 'Yes, once the page loads in your web browser, our 9 client-side tools (including PDF merge, split, compress, watermark, and DP maker) run locally on your device without internet access. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo) require a quick encrypted HTTPS connection to our server for processing.',
   },
   {
     id: 'is-account-needed-faq',
@@ -358,7 +358,7 @@ export default function HomePage() {
                 : isServerTool
                 ? 'Secure HTTPS'
                 : (tool.processing === 'local' ? 'Local RAM' : 'Secure HTTPS');
-              const taglineText = isServerTool ? 'Secure HTTPS · Deleted after processing' : tool.tagline;
+              const taglineText = isServerTool ? 'Secure HTTPS · Server processing' : tool.tagline;
               const descriptionText = isServerTool
                 ? tool.description.replace(' with zero data retention', '').replace('with zero data retention', '')
                 : tool.description;

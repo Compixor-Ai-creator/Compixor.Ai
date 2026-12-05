@@ -304,15 +304,15 @@ export default function WordCompressorPage() {
           <Sparkles className="absolute -top-6 right-1 w-4 h-4 text-blue-400/70 animate-spin-slow" />
 
           <h1 className="text-4xl sm:text-5xl font-black font-display text-zinc-900 dark:text-white">
-            Free{' '}
             <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 bg-clip-text text-transparent">
-              Word Document Compressor
-            </span>
+              Compress Word Document
+            </span>{' '}
+            – Reduce Word File Size
           </h1>
         </div>
 
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto mb-5">
-          Shrink bulky Microsoft Word files by optimizing embedded graphics and re-packing XML structures.
+          Compress Word document files and reduce Word file size by optimizing embedded graphics and re-packing XML structures.
         </p>
 
         {/* Clean Keyword Badges / Tags */}

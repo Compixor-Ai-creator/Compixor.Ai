@@ -109,11 +109,11 @@ export const homepageSeoData: HomepageSeoData = {
   ],
   h1: 'Free Online PDF Tools — No Upload',
   introParagraph:
-    'Welcome to Compixor AI, your trusted suite of free online PDF and media tools. Designed for professionals, students, lawyers, and creators worldwide, Compixor offers privacy-first document tools where 9 tools run locally in your web browser. Compress PDFs, merge and split pages, convert PDF to Word, add or remove watermarks, password protect documents, convert biometric passport photos, and generate vector QR codes. Free, no signup required, with zero permanent file storage and instant processing.',
+    'Welcome to Compixor AI, your trusted suite of free online PDF and media tools. Designed for professionals, students, lawyers, and creators worldwide, Compixor offers privacy-first document tools where 9 tools run locally in your web browser. Compress PDFs, merge and split pages, convert PDF to Word, add or remove watermarks, password protect documents, convert biometric passport photos, and generate vector QR codes. Free, no signup required, with instant client-side tools and encrypted HTTPS server processing for AI background removal and OCR conversions.',
   faqs: [
     {
       q: 'How does Compixor AI process files privately?',
-      a: '9 of our tools execute locally inside your browser memory using WebAssembly and HTML5 Canvas with zero uploads. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo background matting) process files securely over HTTPS with zero permanent file storage.',
+      a: '9 of our tools execute locally inside your browser memory using WebAssembly and HTML5 Canvas with zero uploads. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo background matting) send files over encrypted HTTPS to our server for processing.',
     },
     {
       q: 'Are all Compixor AI tools completely free with no signup?',
@@ -121,7 +121,7 @@ export const homepageSeoData: HomepageSeoData = {
     },
     {
       q: 'Can I safely use Compixor AI for confidential corporate documents?',
-      a: 'Yes. For our 9 client-side tools, files never leave your browser. For server-assisted utilities, files are processed over encrypted HTTPS and not stored; deleted right after processing.',
+      a: 'Yes. For our 9 client-side tools, files never leave your browser. For server-assisted utilities, files are sent over encrypted HTTPS to our server for processing.',
     },
     {
       q: 'Does Compixor AI work on mobile devices?',
@@ -135,9 +135,9 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     slug: 'pdf-compressor',
     name: 'PDF Compressor',
     icon: FileArchive,
-    title: 'Compress PDF Online Free - Reduce File Size',
+    title: 'Compress PDF Online Free – Reduce PDF Size',
     description:
-      'Compress PDF online free without uploading files. Reduce PDF size to 100kb, 200kb, or 1mb with zero quality loss. Fast, private, in-browser.',
+      'Compress PDF online free with this free PDF size reducer. Choose a compression strength, shrink the file in your browser and download it.',
     canonicalUrl: `${BASE_URL}/tools/pdf-compressor`,
     primaryKeyword: 'compress pdf online free',
     searchIntent:
@@ -215,7 +215,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
         a: "No. Compixor's vector-preserving engine only optimizes raster image streams and removes unreferenced objects. Your fonts, vector shapes, form fields, and text remain sharp and searchable (Ctrl+F).",
       },
       {
-        q: 'How do I compress PDF for WhatsApp or email attachments?',
+        q: 'How do I use this free pdf compress online tool for WhatsApp or email attachments?',
         a: 'Select your PDF, choose the Balanced compression mode (which typically achieves 40% to 75% reduction), and download your file in seconds. It will easily fit standard email and messaging size limits.',
       },
       {
@@ -379,9 +379,9 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     slug: 'add-watermark',
     name: 'Add PDF Watermark',
     icon: Stamp,
-    title: 'Add Watermark to PDF Online Free - Text & Logo',
+    title: 'Add Watermark to PDF Online Free',
     description:
-      'Add watermark to PDF online free without upload. Stamp custom text or transparent logo images with full privacy. Free, works in your browser.',
+      'Add a text or image watermark to a PDF online for free. Set position, angle and opacity, then download the watermarked PDF in your browser.',
     canonicalUrl: `${BASE_URL}/tools/add-watermark`,
     primaryKeyword: 'add watermark to pdf online free',
     searchIntent:
@@ -501,9 +501,9 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     slug: 'remove-watermark',
     name: 'Remove PDF Watermark',
     icon: Eraser,
-    title: 'Remove Watermark from PDF Free - Erase Stamps',
+    title: 'Remove Watermark from PDF Free Online',
     description:
-      'Remove watermark from PDF free without upload or Adobe Acrobat. Erase stamps, logos, and text overlays in seconds. Free, works in your browser.',
+      'Remove watermark from PDF free online. Delete DRAFT, SAMPLE and other watermarks from your PDF in your browser.',
     canonicalUrl: `${BASE_URL}/tools/remove-watermark`,
     primaryKeyword: 'remove watermark from pdf free',
     searchIntent:
@@ -623,9 +623,9 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     slug: 'protect-pdf',
     name: 'Protect PDF',
     icon: Lock,
-    title: 'Password Protect PDF Online Free - AES-256',
+    title: 'Protect PDF with Password – AES-256 Encryption',
     description:
-      'Password protect PDF online free with strong AES-256 encryption. Lock PDF files, restrict editing and printing safely with zero file uploads.',
+      'Protect a PDF with a password using AES-256 encryption. The file is encrypted in your browser, so it is not uploaded.',
     canonicalUrl: `${BASE_URL}/tools/protect-pdf`,
     primaryKeyword: 'password protect pdf online free',
     searchIntent:
@@ -737,9 +737,9 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     slug: 'unlock-pdf',
     name: 'Unlock PDF',
     icon: LockOpen,
-    title: 'Unlock PDF Online Free - Remove Password',
+    title: 'Remove Password from PDF – Unlock PDF Free',
     description:
-      'Unlock PDF online free without uploading files. Remove PDF password security and printing restrictions instantly. 100% private and in-browser.',
+      'Remove password from PDF free. Unlock a PDF you own with its password and lift printing or copying restrictions, decrypted in your browser.',
     canonicalUrl: `${BASE_URL}/tools/unlock-pdf`,
     primaryKeyword: 'unlock pdf online free',
     searchIntent:
@@ -851,9 +851,9 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     slug: 'word-compressor',
     name: 'Word Compressor',
     icon: FileArchive,
-    title: 'Compress Word Document Online Free (DOCX)',
+    title: 'Compress Word Document – Reduce DOCX Size',
     description:
-      'Compress Word document online free without losing quality. Reduce DOCX file size with embedded images for email attachments. Zero upload.',
+      'Compress Word documents and reduce Word file size by downscaling the images inside your DOCX. Runs in your browser.',
     canonicalUrl: `${BASE_URL}/tools/word-compressor`,
     primaryKeyword: 'compress word document online free',
     searchIntent:
@@ -969,9 +969,9 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     slug: 'passport-photo',
     name: 'Passport Photo Maker',
     icon: IdCard,
-    title: 'Passport Size Photo Maker – 35x45mm 300 DPI | Compixor',
+    title: 'Pakistan Passport Photo Size 35x45 mm',
     description:
-      'Create official 35x45 mm Pakistan passport & NADRA CNIC photos online free. AI white or blue background, 300 DPI print sheets, and no photo storage.',
+      'Pakistan passport photo size is 35x45 mm. Make a passport size photo online with country size presets and biometric guides.',
     canonicalUrl: `${BASE_URL}/tools/passport-photo`,
     primaryKeyword: 'pakistani passport size photo maker',
     searchIntent:
@@ -1033,7 +1033,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     howToSteps: [
       {
         name: 'Upload Your Portrait Photo',
-        text: 'Upload any front-facing smartphone portrait taken in natural daylight. Your photo is sent securely to our server only to remove the background. We do not store it. Your edited photo stays in your browser until you download it or close the page.',
+        text: 'Upload any front-facing smartphone portrait taken in natural daylight. Your photo is sent over encrypted HTTPS to our server only to remove the background. Your edited photo stays in your browser until you download it or close the page.',
       },
       {
         name: 'Select Country Biometric Preset',
@@ -1087,7 +1087,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
       },
       {
         q: 'Does Compixor store my biometric face photos on any server?',
-        a: 'Your photo is sent securely to our server only to remove the background. We do not store it. Your edited photo stays in your browser until you download it or close the page.',
+        a: 'Your photo is sent over encrypted HTTPS to our server only to remove the background. Your edited photo stays in your browser until you download it or close the page.',
       },
       {
         q: 'Can I wear eyeglasses or a hijab/headscarf in a Pakistani passport photo?',
@@ -1125,7 +1125,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
       '300 DPI studio print sheets: A4, A5 (6 photos), A6 (2 photos)',
       'Government online portal file-size limiter (under 50 KB / 20 KB)',
       'Biometric head height overlay guides (70%–80% ratio)',
-      'Photo not stored on our servers: sent securely over HTTPS only to remove background',
+      'Background removal processed over encrypted HTTPS on our server',
       'Free forever with zero watermarks and no account registration',
     ],
   },
@@ -1446,7 +1446,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     icon: FileText,
     title: 'Convert PDF to Word Online Free - Editable DOCX',
     description:
-      'Convert PDF to Word online free with no signup. Turn digital or scanned PDFs into editable DOCX with OCR for English, Urdu and Arabic in RAM.',
+      'Convert PDF to Word online free with no signup. Turn digital or scanned PDFs into editable DOCX with OCR for English, Urdu and Arabic over encrypted HTTPS.',
     canonicalUrl: `${BASE_URL}/tools/pdf-to-word`,
     primaryKeyword: 'convert pdf to word online free',
     searchIntent:
@@ -1487,7 +1487,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     ],
     h1: 'Convert PDF to Word Online Free',
     introParagraph:
-      'Convert PDF to Word online free with no email address or account required. Compixor AI turns digital and scanned PDFs into clean, fully editable Microsoft Word (.docx) files. A single OCR engine — Tesseract with an AI cleanup pass — reads text, columns and tables from ordinary PDFs as well as scans, including English, Urdu and Arabic documents. Files are processed on our own secure server, never stored, and the editable Word file is handed straight back to your browser.',
+      'Convert PDF to Word online free with no email address or account required. Compixor AI turns digital and scanned PDFs into clean, fully editable Microsoft Word (.docx) files. A single OCR engine — Tesseract with an AI cleanup pass — reads text, columns and tables from ordinary PDFs as well as scans, including English, Urdu and Arabic documents. Files are sent over encrypted HTTPS to our server for conversion, and the editable Word file is handed straight back to your browser.',
     howToSteps: [
       {
         name: 'Drop Your PDF Document',
@@ -1509,7 +1509,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     faqs: [
       {
         q: 'How can I convert PDF to Word online free without an account?',
-        a: 'Drop the PDF and click convert — no email, no signup, no watermark. Your file is converted in our server memory and discarded right after; nothing is kept on our side.',
+        a: 'Drop the PDF and click convert — no email, no signup, no watermark. Your file is sent over encrypted HTTPS to our server for conversion and the editable DOCX is returned straight to your browser.',
       },
       {
         q: 'Do I have to choose between OCR and no-OCR modes?',
@@ -1538,8 +1538,8 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
         description: 'Exports ISO/IEC 29500 compliant Word documents fully compatible with Microsoft Word and Google Docs.',
       },
       {
-        title: 'No Storage On Our Side',
-        description: 'Files are processed over encrypted HTTPS and deleted right after processing — no account, no file history.',
+        title: 'Encrypted HTTPS Processing',
+        description: 'Files are sent over encrypted HTTPS to our server for conversion — no account, no signup.',
       },
     ],
     relatedToolSlugs: ['img-to-word', 'word-compressor', 'pdf-compressor'],
@@ -1549,7 +1549,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
       'Convert PDF to editable DOCX online',
       'Automatic handling of digital and scanned PDFs',
       'Multi-language OCR support including Urdu and Arabic',
-      'No account and no stored files',
+      'No account and encrypted HTTPS server conversion',
       'Standard ISO/IEC 29500 OpenXML output',
     ],
   },
@@ -1558,13 +1558,13 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     slug: 'img-to-word',
     name: 'Image to Word Converter',
     icon: ScanText,
-    title: 'Image to Word Converter Online Free - OCR',
+    title: 'Image to Word Converter Free – JPG to Word',
     description:
-      'Convert JPG, PNG, or WEBP images to editable Word DOCX free online. High-accuracy neural OCR for 10+ languages with instant download.',
+      'Free image to word converter. Turn a JPG or picture into an editable Word document with OCR. Upload, convert and download the .docx file.',
     canonicalUrl: `${BASE_URL}/tools/img-to-word`,
     primaryKeyword: 'image to word converter online free',
     searchIntent:
-      'Users who have scanned documents, screenshots, or photos of text and need to convert them into editable Microsoft Word documents with zero permanent file storage.',
+      'Users who have scanned documents, screenshots, or photos of text and need to convert them into editable Microsoft Word documents over encrypted HTTPS.',
     secondaryKeywords: [
       'image to word converter online free',
       'jpg to word converter',
@@ -1605,7 +1605,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     ],
     h1: 'Image to Word Converter Online Free',
     introParagraph:
-      'Compixor\'s free Image to Word Converter transforms JPG, PNG, WEBP, BMP, and GIF images into fully editable Microsoft Word (.docx) documents. Powered by high-accuracy neural OCR, our image to word converter recognises printed text, detects headings and lists, and produces clean, structured DOCX files with zero sign-up. Files are processed securely over HTTPS and deleted immediately after conversion.',
+      'Compixor\'s free Image to Word Converter transforms JPG, PNG, WEBP, BMP, and GIF images into fully editable Microsoft Word (.docx) documents. Powered by high-accuracy neural OCR, our image to word converter recognises printed text, detects headings and lists, and produces clean, structured DOCX files with zero sign-up. Files are sent over encrypted HTTPS to our server for conversion.',
     howToSteps: [
       {
         name: 'Upload Your Image',
@@ -1617,7 +1617,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
       },
       {
         name: 'Run Neural OCR',
-        text: 'Click Convert to Word. High-accuracy neural OCR processes the image securely and deletes file buffers immediately after conversion.',
+        text: 'Click Convert to Word. High-accuracy neural OCR processes the image over encrypted HTTPS on our server.',
       },
       {
         name: 'Download Editable DOCX',
@@ -1627,10 +1627,10 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     faqs: [
       {
         q: 'How does Compixor handle the privacy of converted images?',
-        a: 'Files are processed securely over encrypted HTTPS and deleted immediately after conversion. We do not store your files or log their contents. For Urdu and Arabic OCR, image portions may be processed by Google Gemini AI.',
+        a: 'Files are sent over encrypted HTTPS to our server for conversion. For Urdu and Arabic OCR, image portions may be processed by Google Gemini AI.',
       },
       {
-        q: 'What image formats can I convert to Word?',
+        q: 'What formats work with this images to word converter free tool?',
         a: 'You can convert JPG, JPEG, PNG, WEBP, BMP, GIF, and TIFF images to Word (.docx). Up to 10 images can be converted at once into a single merged Word document.',
       },
       {
@@ -1638,7 +1638,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
         a: 'Yes. Compixor supports OCR recognition in English, Arabic, French, German, Spanish, Portuguese, Italian, Russian, Simplified Chinese, and Japanese. Select the matching language before converting.',
       },
       {
-        q: 'Does the Word output preserve headings and bullet lists?',
+        q: 'Does this image to doc converter free tool preserve headings and bullet lists?',
         a: 'Yes. The conversion engine analyses line height, capitalisation, and list markers to reconstruct standard Microsoft Word paragraph styles — including Heading 2, bullet lists, and numbered lists — in the exported .docx file.',
       },
       {
@@ -1649,7 +1649,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     features: [
       {
         title: 'Universal Neural OCR Engine',
-        description: 'High-accuracy optical character recognition extracts text, headings, and tables with immediate server buffer deletion.',
+        description: 'High-accuracy optical character recognition extracts text, headings, and tables over encrypted HTTPS on our server.',
       },
       {
         title: 'Structured Word Output',
@@ -1672,7 +1672,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
       'High-accuracy neural OCR engine',
       'Multi-language OCR: English Arabic French German Spanish Russian Chinese Japanese',
       'Batch convert up to 10 images into one document',
-      'Secure HTTPS processing with immediate file deletion',
+      'Encrypted HTTPS server processing',
       'Heading and list detection for structured output',
       'Free with no signup, no watermarks, no usage limits',
     ],
@@ -1804,7 +1804,7 @@ export function getToolSchemas(slug: ToolSlug): Record<string, any>[] {
     '@type': 'HowTo',
     name: `How to use ${tool.name} Online`,
     description: ['pdf-to-word', 'img-to-word', 'passport-photo'].includes(tool.slug)
-      ? `Step-by-step instructions to use ${tool.name} online for free with zero permanent file storage.`
+      ? `Step-by-step instructions to use ${tool.name} online for free over encrypted HTTPS.`
       : `Step-by-step instructions to use ${tool.name} online for free with zero uploads.`,
     totalTime: 'PT1M',
     step: tool.howToSteps.map((step, idx) => ({
@@ -1886,7 +1886,7 @@ export function getHomepageSchemas(): Record<string, any>[] {
       availableLanguage: ['en', 'English'],
     },
     description:
-      'Free, privacy-first document and media toolkit with zero permanent storage developed by Haroon Ali.',
+      'Free, privacy-first document and media toolkit developed by Haroon Ali.',
   };
 
   const personSchema = {
@@ -2005,7 +2005,7 @@ export function getHomepageSchemas(): Record<string, any>[] {
         name: 'What is Compixor and how does it work?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Compixor is a free web toolkit that lets you fix, merge, shrink, and change PDF, Word, and photo files right in your browser. 9 core tools run directly on your own device with zero uploads, while specialized utilities process securely over HTTPS with zero permanent file storage.',
+          text: 'Compixor is a free web toolkit that lets you fix, merge, shrink, and change PDF, Word, and photo files right in your browser. 9 core tools run directly on your own device with zero uploads, while specialized utilities send files over encrypted HTTPS to our server for processing.',
         },
       },
       {
@@ -2013,7 +2013,7 @@ export function getHomepageSchemas(): Record<string, any>[] {
         name: 'Are my PDF and Word files safe from data leaks?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, your files stay safe and private. For our 9 client-side tools, files never leave your device and execute locally in browser RAM. For our 3 server-assisted utilities (PDF to Word, Image to Word, and Passport Photo), data is processed over encrypted HTTPS and not stored; deleted right after processing.',
+          text: 'Yes, your files stay safe and private. For our 9 client-side tools, files never leave your device and execute locally in browser RAM. For our 3 server-assisted utilities (PDF to Word, Image to Word, and Passport Photo), files are sent over encrypted HTTPS to our server for processing.',
         },
       },
       {
@@ -2053,7 +2053,7 @@ export function getHomepageSchemas(): Record<string, any>[] {
         name: 'Can I edit my PDF and photo files without web access?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, once the page loads in your web browser, our 9 client-side tools (including PDF merge, split, compress, watermark, and DP maker) run locally on your device without internet access. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo) require a quick secure connection to process without storing anything.',
+          text: 'Yes, once the page loads in your web browser, our 9 client-side tools (including PDF merge, split, compress, watermark, and DP maker) run locally on your device without internet access. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo) require a quick encrypted HTTPS connection to our server for processing.',
         },
       },
       {

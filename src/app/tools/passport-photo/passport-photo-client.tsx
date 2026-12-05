@@ -2130,15 +2130,15 @@ export default function PassportPhotoPage() {
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-display text-zinc-900 dark:text-white">
             <span className="bg-gradient-to-r from-emerald-400 via-teal-500 to-blue-500 bg-clip-text text-transparent">
-              Free Passport Size Photo
+              Pakistan Passport Photo Size
             </span>{' '}
-            Maker Online
+            (35×45 mm) &amp; Online Maker
           </h1>
         </div>
 
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400">
           {currentStep === 'edit'
-            ? 'Your photo is sent securely to our server only to remove the background. We do not store it. Your edited photo stays in your browser until you download it or close the page. Create official Pakistan NADRA, US Visa, and biometric ID photos with instant background matting and printable sheets.'
+            ? 'Your photo is sent over encrypted HTTPS to our server only to remove the background. Your edited photo stays in your browser until you download it or close the page. Create official Pakistan NADRA, US Visa, and biometric ID photos with instant background matting and printable sheets.'
             : 'Your biometric photo is processed and print-ready. Download a single image for online portal submissions or a high-res tiled print sheet with cutting guides.'}
         </p>
 
@@ -2150,7 +2150,7 @@ export default function PassportPhotoPage() {
             'AI Background Removal',
             '300 DPI Print Sheet',
             'Secure Encrypted Processing',
-            'Photo Not Stored',
+            'Encrypted HTTPS Processing',
           ].map((tag) => (
             <span
                 key={tag}
@@ -2800,7 +2800,7 @@ export default function PassportPhotoPage() {
                                 Secure Processing
                               </span>
                               <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                                Your photo is sent securely to our server only to remove the background. We do not store it. Your edited photo stays in your browser until you download it or close the page.
+                                Your photo is sent over encrypted HTTPS to our server only to remove the background. Your edited photo stays in your browser until you download it or close the page.
                               </span>
                             </div>
                           </div>

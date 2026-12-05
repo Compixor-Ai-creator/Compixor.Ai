@@ -277,7 +277,7 @@ export default function PdfToWordPage() {
                   maxSizeMB={MAX_FILE_SIZE_MB}
                 />
                 <p className="text-[11px] text-center text-zinc-500 dark:text-zinc-400 max-w-lg mx-auto mt-3">
-                  Files are processed over secure HTTPS and deleted from our server immediately after processing. For Urdu/Arabic text recognition, image portions may be sent to Google&apos;s Gemini AI service for transcription.
+                  Files are sent over encrypted HTTPS to our server for conversion. For Urdu/Arabic text recognition, image portions may be sent to Google&apos;s Gemini AI service for transcription.
                 </p>
               </motion.div>
             ) : !result ? (
@@ -405,7 +405,7 @@ export default function PdfToWordPage() {
                 )}
 
                 <p className="text-[11px] text-center text-zinc-500 dark:text-zinc-400 max-w-lg mx-auto pt-1">
-                  Files are processed over secure HTTPS and deleted from our server immediately after processing. For Urdu/Arabic text recognition, image portions may be sent to Google&apos;s Gemini AI service for transcription.
+                  Files are sent over encrypted HTTPS to our server for conversion. For Urdu/Arabic text recognition, image portions may be sent to Google&apos;s Gemini AI service for transcription.
                 </p>
               </motion.div>
             ) : (
@@ -567,7 +567,7 @@ export default function PdfToWordPage() {
             Why Use Compixor to Convert PDF to Word?
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto">
-            Unlike iLovePDF, Smallpdf, or Adobe — your PDF is <strong>processed and discarded</strong>, never stored.
+            Unlike iLovePDF, Smallpdf, or Adobe — your PDF is sent over <strong>encrypted HTTPS</strong> to our server for conversion with no account or watermarks.
           </p>
         </div>
 
@@ -584,8 +584,8 @@ export default function PdfToWordPage() {
               icon: ShieldCheck,
               color: 'text-emerald-500',
               bg: 'bg-emerald-500/10',
-              title: 'Nothing Is Kept On Our Side',
-              desc: 'Your PDF is processed over encrypted HTTPS, never stored permanently, and deleted right after processing — no account, no file history, no reuse of your data.',
+              title: 'Encrypted HTTPS Processing',
+              desc: 'Your PDF is sent over encrypted HTTPS to our server for conversion — no account, no signup, no watermarks.',
             },
             {
               icon: Globe,
@@ -674,7 +674,7 @@ export default function PdfToWordPage() {
             </span>
             <span>•</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-              Nothing Stored After Conversion
+              Encrypted HTTPS Conversion
             </span>
           </div>
         </div>

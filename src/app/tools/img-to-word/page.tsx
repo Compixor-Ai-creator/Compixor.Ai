@@ -294,16 +294,17 @@ export default function ImgToWordPage() {
           <Sparkles className="absolute -top-5 sm:-top-6 right-0 sm:right-1 w-4 h-4 text-fuchsia-400/70 animate-spin-slow" />
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-zinc-900 dark:text-white">
             <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-400 bg-clip-text text-transparent">
-              Image to Word Converter
+              Image to Word Converter Free
             </span>{' '}
-            <span className="inline-block">Online Free</span>
+            <span className="inline-block">(JPG to Word)</span>
           </h1>
         </div>
 
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto mb-5">
-          Convert JPG, PNG, WebP, or scanned photos into fully editable Microsoft Word (.docx)
-          documents with Universal AI OCR. Preserves paragraph layout, text formatting, and table
-          grids — secure HTTPS processing, zero blurry pixels.
+          Convert picture to word free by turning JPG, PNG, WebP, or scanned photos into editable
+          Microsoft Word (.docx) files with our JPG to Word converter free via encrypted HTTPS.
+          Preserves paragraph layout, text formatting, and table grids — secure HTTPS processing,
+          zero blurry pixels.
         </p>
 
         {/* Clean Keyword Badges / Tags */}
@@ -353,7 +354,7 @@ export default function ImgToWordPage() {
               <span>Universal AI Engine auto-detects tables, English, Urdu &amp; Arabic text</span>
             </div>
             <p className="text-[11px] text-center text-zinc-500 dark:text-zinc-400 max-w-lg mx-auto">
-              Files are processed over secure HTTPS and deleted from our server immediately after processing. For Urdu/Arabic text recognition, image portions may be sent to Google&apos;s Gemini AI service for transcription.
+              Files are sent over encrypted HTTPS to our server for conversion. For Urdu/Arabic text recognition, image portions may be sent to Google&apos;s Gemini AI service for transcription.
             </p>
           </div>
         )}
@@ -677,7 +678,7 @@ export default function ImgToWordPage() {
               Universal Neural OCR
             </h3>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              High-accuracy neural OCR engine extracts printed and handwritten typography securely over encrypted HTTPS, deleting files immediately.
+              High-accuracy neural OCR engine extracts printed and handwritten typography over encrypted HTTPS on our server.
             </p>
           </div>
         </div>
@@ -720,10 +721,10 @@ export default function ImgToWordPage() {
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="text-center space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold font-display text-zinc-900 dark:text-white">
-              How Image to Word OCR Works
+              How This Image to Word File Converter Works
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              Universal neural text recognition with secure HTTPS processing and immediate deletion
+              Universal neural text recognition over encrypted HTTPS on our server
             </p>
           </div>
 
@@ -766,7 +767,7 @@ export default function ImgToWordPage() {
                   </h3>
                 </div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed pl-11">
-                  When you upload an image to Compixor, image contrast, grayscale thresholds, and dimensions are processed securely over HTTPS and deleted right after processing.
+                  When you upload an image to Compixor, image contrast, grayscale thresholds, and dimensions are sent over encrypted HTTPS to our server for processing.
                 </p>
               </div>
             </div>
@@ -863,7 +864,7 @@ export default function ImgToWordPage() {
           <div className="space-y-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed pt-4">
             <p>
               Compixor processes files over secure encrypted HTTPS on dedicated neural conversion servers.
-              Once converted, the resulting Microsoft Word document is returned directly to your browser, and file buffers are processed over encrypted HTTPS and deleted right after processing.
+              Once converted, the resulting Microsoft Word document is returned directly to your browser over encrypted HTTPS.
             </p>
             <div>
               <p className="font-semibold text-zinc-900 dark:text-white mb-2">
@@ -883,8 +884,8 @@ export default function ImgToWordPage() {
                   paragraphs, table grids, and page boundaries are compiled into standard OpenXML.
                 </li>
                 <li>
-                  <strong className="text-zinc-800 dark:text-zinc-200">Immediate Server Purge:</strong> The
-                  output <code className="text-xs font-mono">.docx</code> file is streamed back to your browser, and all server temp buffers are permanently removed.
+                  <strong className="text-zinc-800 dark:text-zinc-200">Encrypted Delivery:</strong> The
+                  output <code className="text-xs font-mono">.docx</code> file is streamed back to your browser over encrypted HTTPS.
                 </li>
               </ol>
             </div>

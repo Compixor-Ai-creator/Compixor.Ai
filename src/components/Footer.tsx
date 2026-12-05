@@ -75,7 +75,7 @@ export default function Footer() {
                 © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Compixor AI. <span className="hidden">Architecture by <span className="font-semibold text-zinc-700 dark:text-zinc-300">Haroon Ali</span>. </span>Compixor AI Digital Studio • Global Cloud Services.
               </div>
               <div className="text-xs text-zinc-500 dark:text-zinc-400">
-                Zero Server Storage Policy
+                Browser-First Privacy Architecture
               </div>
             </div>
 
@@ -87,7 +87,7 @@ export default function Footer() {
                   Privacy-First Architecture
                 </div>
                 <div className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">
-                  9 tools run locally on your device with zero uploads. Specialized utilities process over HTTPS with zero permanent file storage.
+                  9 tools run locally on your device with zero uploads. Specialized utilities are sent over encrypted HTTPS to our server for processing.
                 </div>
               </div>
 

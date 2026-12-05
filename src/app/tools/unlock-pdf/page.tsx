@@ -69,9 +69,9 @@ export default function UnlockPdfPage() {
           <Sparkles className="absolute -top-6 right-1 w-4 h-4 text-emerald-400/70 animate-spin-slow" />
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-display text-zinc-900 dark:text-white tracking-tight">
-            Unlock PDF{' '}
+            Remove Password from PDF –{' '}
             <span className="bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 bg-clip-text text-transparent">
-              &amp; Remove Password
+              Unlock PDF
             </span>
           </h1>
         </div>
@@ -111,7 +111,7 @@ export default function UnlockPdfPage() {
         {/* How It Works Steps */}
         <section aria-labelledby="how-to-unlock-heading">
           <h2 id="how-to-unlock-heading" className="text-2xl font-bold font-display text-zinc-900 dark:text-white mb-2 text-center">
-            How to Unlock and Remove PDF Passwords
+            How to Unlock PDF Files and Remove Password Restrictions
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 text-center mb-8">
             Fast, secure, and completed entirely within your browser

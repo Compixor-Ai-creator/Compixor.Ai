@@ -1,13 +1,13 @@
 # Compixor AI - Full Documentation
 
-> Free, 100% private document and media processing toolkit running in client-side RAM with zero permanent storage.
+> Free, private document and media processing toolkit—most tools run in client-side RAM, while AI background removal and document OCR conversions are sent over encrypted HTTPS to our server.
 
 Compixor AI (https://www.compixor-ai.cloud) is a modern web application providing private, client-side document and media processing utilities.
 
 ## Core Architecture & Privacy Principles
 
-1. **Client-Side First**: Utilities such as PDF compression, merge/split, watermarking, password encryption/decryption, DOCX image optimization, QR code generation, and biometric photo canvas rendering execute entirely in the user's browser using WebAssembly, Web Workers, and HTML5 Canvas APIs.
-2. **Zero Permanent Retention**: No user file buffers, processed documents, or personal images are ever stored on persistent server disks.
+1. **Client-Side First**: Utilities such as PDF compression, merge/split, watermarking, password encryption/decryption, DOCX image optimization, QR code generation, and biometric photo canvas rendering execute entirely in the user's browser using WebAssembly, Web Workers, and HTML5 Canvas APIs (while AI background removal for passport photos and document OCR conversions are sent over encrypted HTTPS to our server).
+2. **Encrypted Server Processing**: For server-based tools (PDF to Word, Image to Word, and Passport Photo AI background removal), files are sent over encrypted HTTPS to our server for processing and conversion.
 3. **Zero Artificial Friction**: No account creation, no sign-ups, no subscription paywalls, no artificial file size traps, and zero platform watermarks stamped onto user files.
 
 ## Tools Directory
@@ -54,7 +54,7 @@ Compixor AI (https://www.compixor-ai.cloud) is a modern web application providin
 
 ### 11. PDF to Word Converter
 - **URL**: https://www.compixor-ai.cloud/tools/pdf-to-word
-- **Capabilities**: In-memory document parsing converting digital and scanned PDFs to editable Microsoft Word (.docx) documents with OCR support.
+- **Capabilities**: Server-side document conversion over encrypted HTTPS, transforming digital and scanned PDFs into editable Microsoft Word (.docx) documents with OCR support.
 
 ### 12. Image to Word Converter
 - **URL**: https://www.compixor-ai.cloud/tools/img-to-word

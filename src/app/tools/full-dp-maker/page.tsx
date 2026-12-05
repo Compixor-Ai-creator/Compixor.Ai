@@ -1945,7 +1945,7 @@ export default function FullDpMakerPage() {
               Connected Client-Side Tools &amp; Companion Guides
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-              Need to prepare biometric ID photos, create brand vector QR codes, or compress heavy documents before sharing? Every Compixor tool runs 100% in your browser.
+              Need to prepare biometric ID photos, create brand vector QR codes, or compress heavy documents before sharing? Most Compixor tools run 100% in your browser, while AI background removal and document OCR conversions are sent over encrypted HTTPS to our server.
             </p>
           </div>
 

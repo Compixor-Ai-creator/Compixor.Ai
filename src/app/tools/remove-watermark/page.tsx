@@ -73,7 +73,7 @@ export default function RemoveWatermarkPage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-zinc-900 dark:text-white">
             Remove Watermark from PDF{' '}
             <span className="bg-gradient-to-r from-amber-400 via-orange-500 to-rose-600 bg-clip-text text-transparent">
-              Online Free
+              Free Online
             </span>
           </h1>
         </div>

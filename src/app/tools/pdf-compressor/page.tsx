@@ -962,16 +962,15 @@ export default function PdfCompressorPage() {
           <div className="absolute -bottom-1 left-1/3 w-1.5 h-1.5 rounded-full bg-orange-400/70 animate-pulse" style={{ animationDelay: '1.2s' }} />
           <Sparkles className="absolute -top-6 right-1 w-4 h-4 text-amber-400/70 animate-spin-slow" />
           <h1 className="text-4xl sm:text-5xl font-black font-display text-zinc-900 dark:text-white">
-            Free{' '}
             <span className="bg-gradient-to-r from-amber-400 via-orange-500 to-rose-600 bg-clip-text text-transparent">
-              PDF Compressor
+              Compress PDF
             </span>{' '}
-            Online
+            Online Free
           </h1>
         </div>
 
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto mb-5">
-          Reduce PDF file sizes with intelligent native stream optimization.
+          Reduce PDF size online free with intelligent native stream optimization using this free PDF size reducer.
           Preserves 100% crisp vector text, sharp fonts, and embedded layouts — zero blurry pixels, zero uploads.
         </p>
 
@@ -1442,7 +1441,7 @@ export default function PdfCompressorPage() {
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="text-center space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold font-display text-zinc-900 dark:text-white">
-              How PDF Compression Works in Your Browser
+              How This PDF File Compressor Free Tool Works in Your Browser
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
               Native WebAssembly stream processing with zero server uploads

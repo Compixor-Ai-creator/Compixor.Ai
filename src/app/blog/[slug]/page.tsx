@@ -63,6 +63,30 @@ const COMPANION_GUIDE_SLUGS: Record<string, string> = {
   'extract-text-from-image-to-word': 'convert-pdf-to-editable-word-online',
 };
 
+const TOOL_PATH_REGEX = /(\/tools\/[a-z0-9-]+)/g;
+
+function renderWithToolLinks(text: string): React.ReactNode {
+  if (!text.includes('/tools/')) {
+    return text;
+  }
+
+  const parts = text.split(TOOL_PATH_REGEX);
+  return parts.map((part, index) => {
+    if (index % 2 === 1 && part.startsWith('/tools/')) {
+      return (
+        <Link
+          key={`${part}-${index}`}
+          href={part}
+          className="text-brand-600 dark:text-brand-400 underline decoration-brand-500/40 underline-offset-2 hover:decoration-brand-500 font-medium transition-colors"
+        >
+          {part}
+        </Link>
+      );
+    }
+    return part;
+  });
+}
+
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Camera,
   Maximize2,
@@ -300,7 +324,7 @@ export default function BlogPostPage({ params }: PageProps) {
           'Biometric passport and visa photo maker',
           '300 DPI high-resolution export',
           'Automatic AI background removal',
-          'Photo not stored on our servers',
+          'Background removal processed over encrypted HTTPS on our server',
         ],
       };
     }
@@ -509,7 +533,7 @@ export default function BlogPostPage({ params }: PageProps) {
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
               <ShieldCheck className="w-3.5 h-3.5" />
               {privacyConfig.processingType === 'server'
-                ? 'RAM-Only Server Processing'
+                ? 'Encrypted HTTPS Server Processing'
                 : '100% In-Browser Privacy'}
             </span>
           </div>
@@ -541,7 +565,7 @@ export default function BlogPostPage({ params }: PageProps) {
             {/* Intro Callout */}
             <div className="glass-card p-6 sm:p-7 rounded-2xl border-l-4 border-l-brand-500 border-zinc-200/80 dark:border-zinc-800/80 my-6 bg-zinc-50/70 dark:bg-zinc-900/60 not-prose">
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed font-medium m-0">
-                {blog.content.intro}
+                {renderWithToolLinks(blog.content.intro)}
               </p>
             </div>
 
@@ -555,7 +579,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   </span>
                 </div>
                 <p className="text-sm sm:text-base text-zinc-800 dark:text-zinc-200 leading-relaxed font-medium m-0">
-                  {blog.keyTakeaways}
+                  {renderWithToolLinks(blog.keyTakeaways)}
                 </p>
               </div>
             )}
@@ -572,7 +596,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />{' '}
                     {privacyConfig.processingType === 'server'
-                      ? 'Secure Server • Zero File Storage'
+                      ? 'Encrypted HTTPS • Server Processing'
                       : '100% In-Browser • Zero File Uploads'}
                   </p>
                   <p className="text-sm sm:text-base font-bold text-zinc-900 dark:text-white m-0 truncate">
@@ -608,7 +632,7 @@ export default function BlogPostPage({ params }: PageProps) {
                 </h2>
 
                 <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
-                  {section.body}
+                  {renderWithToolLinks(section.body)}
                 </p>
 
                 {/* Password Types Visual Matrix (Open Password vs Permission Password) */}
@@ -839,10 +863,10 @@ export default function BlogPostPage({ params }: PageProps) {
                           <span>
                             {hasPrefix && (
                               <strong className="text-zinc-900 dark:text-white font-bold">
-                                {prefix}
+                                {renderWithToolLinks(prefix)}
                               </strong>
                             )}
-                            {rest}
+                            {renderWithToolLinks(rest)}
                           </span>
                         </li>
                       );
@@ -870,10 +894,10 @@ export default function BlogPostPage({ params }: PageProps) {
                           <span>
                             {hasPrefix && (
                               <strong className="text-zinc-900 dark:text-white font-bold block sm:inline mr-1">
-                                {prefix}
+                                {renderWithToolLinks(prefix)}
                               </strong>
                             )}
-                            {rest}
+                            {renderWithToolLinks(rest)}
                           </span>
                         </li>
                       );
@@ -908,7 +932,7 @@ export default function BlogPostPage({ params }: PageProps) {
                                 key={cIdx}
                                 className="py-3 px-4 text-zinc-700 dark:text-zinc-300 font-medium"
                               >
-                                {cell}
+                                {renderWithToolLinks(cell)}
                               </td>
                             ))}
                           </tr>
@@ -923,7 +947,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   <div className="mt-3 p-3.5 rounded-xl bg-zinc-100/80 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 text-xs leading-relaxed not-prose">
                     <p className="m-0 text-zinc-600 dark:text-zinc-400 flex items-start gap-2">
                       <span className="font-bold text-zinc-800 dark:text-zinc-200 shrink-0">Note:</span>
-                      <span>{section.tableNote}</span>
+                      <span>{renderWithToolLinks(section.tableNote)}</span>
                     </p>
                   </div>
                 )}
@@ -978,7 +1002,7 @@ export default function BlogPostPage({ params }: PageProps) {
                           {step.title}
                         </h3>
                         <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                          {step.description}
+                          {renderWithToolLinks(step.description)}
                         </p>
                       </div>
                     </div>
@@ -1022,7 +1046,7 @@ export default function BlogPostPage({ params }: PageProps) {
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed">
                   {privacyConfig.processingType === 'server'
-                    ? 'Encrypted HTTPS transmission with zero permanent file storage, no watermarks, and no sign-up required.'
+                    ? 'Files are sent over encrypted HTTPS to our server for processing, with no watermarks and no sign-up required.'
                     : 'Zero file uploads, no watermarks, and no sign-up required. Your files remain completely secure in device RAM.'}
                 </p>
                 <Link
@@ -1059,7 +1083,7 @@ export default function BlogPostPage({ params }: PageProps) {
                 </p>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 mb-0">
                   {privacyConfig.processingType === 'server'
-                    ? 'Process your files securely with zero limits, zero permanent storage, and complete privacy.'
+                    ? 'Files are sent over encrypted HTTPS to our server for processing with zero limits and no watermarks.'
                     : 'Process your files locally in your browser with zero limits, zero watermarks, and complete privacy.'}
                 </p>
               </div>
@@ -1109,7 +1133,7 @@ export default function BlogPostPage({ params }: PageProps) {
                     100% Free &amp; Unlimited
                   </span>
                   <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-                    {privacyConfig.processingType === 'server' ? 'Processed Over HTTPS (Not Stored)' : '100% In-Browser Privacy'}
+                    {privacyConfig.processingType === 'server' ? 'Processed Over Encrypted HTTPS' : '100% In-Browser Privacy'}
                   </span>
                 </div>
               </div>
@@ -1130,7 +1154,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   {blog.slug === 'passport-size-photo-maker-online-free'
                     ? 'Standards strictly mapped against ISO/IEC 19794-5 & ICAO Doc 9303 consular biometric criteria.'
                     : privacyConfig.processingType === 'server'
-                    ? 'Documents and images are encrypted in transit, processed ephemerally in RAM, and deleted immediately without persistence.'
+                    ? 'Documents and images are sent over encrypted HTTPS to our server for processing.'
                     : 'Engineered for privacy and performance. All file buffers are processed in client-side RAM and never stored.'}
                 </p>
                 <div className="flex items-center gap-2.5 shrink-0 overflow-visible flex-wrap">
