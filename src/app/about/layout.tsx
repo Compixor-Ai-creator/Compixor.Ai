@@ -31,6 +31,20 @@ export const metadata: Metadata = {
       'Learn about Compixor AI. Discover our atmospheric minimalism philosophy, zero-retention privacy standards, and high-performance file processing architecture.',
     images: [`${SITE_URL}/images/og-banner-v2.png`],
   },
+  robots: {
+    index: true,
+    follow: true,
+    'max-video-preview': -1,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function AboutLayout({

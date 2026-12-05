@@ -13,6 +13,16 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/blog`,
   },
+  robots: {
+    index: true,
+    follow: true,
+    'max-image-preview': 'large',
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+    },
+  },
   openGraph: {
     title: 'Free PDF, Word & Media Guides & Tutorials | Compixor',
     description:

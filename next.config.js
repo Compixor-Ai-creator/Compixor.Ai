@@ -86,7 +86,7 @@ const nextConfig = {
             value: 'compixor-ai.vercel.app',
           },
         ],
-        destination: 'https://compixor-ai.cloud/:path*',
+        destination: 'https://www.compixor-ai.cloud/:path*',
         permanent: true,
       },
       {
@@ -97,7 +97,7 @@ const nextConfig = {
             value: 'www.compixor-ai.vercel.app',
           },
         ],
-        destination: 'https://compixor-ai.cloud/:path*',
+        destination: 'https://www.compixor-ai.cloud/:path*',
         permanent: true,
       },
       // Note: www <-> apex canonical redirect is managed in Vercel Domains dashboard

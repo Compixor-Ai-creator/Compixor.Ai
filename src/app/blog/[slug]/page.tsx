@@ -54,31 +54,13 @@ interface PageProps {
 }
 
 
-const DIRECT_RELATED_GUIDES: Record<string, { title: string; href: string }> = {
-  'password-protect-pdf-files-online': {
-    title: 'How to Remove a Password from a PDF (Free)',
-    href: '/blog/how-to-remove-password-from-pdf',
-  },
-  'how-to-remove-password-from-pdf': {
-    title: 'How to Password Protect a PDF with AES-256',
-    href: '/blog/password-protect-pdf-files-online',
-  },
-  'how-to-add-watermark-to-pdf': {
-    title: 'How to Remove a PDF Watermark Cleanly',
-    href: '/blog/remove-watermark-from-pdf-cleanly',
-  },
-  'remove-watermark-from-pdf-cleanly': {
-    title: 'How to Add a Watermark to a PDF (Step-by-Step)',
-    href: '/blog/how-to-add-watermark-to-pdf',
-  },
-  'convert-pdf-to-editable-word-online': {
-    title: 'How to Extract Text from an Image into Word',
-    href: '/blog/extract-text-from-image-to-word',
-  },
-  'extract-text-from-image-to-word': {
-    title: 'Convert PDF to Editable Word Without Layout Loss',
-    href: '/blog/convert-pdf-to-editable-word-online',
-  },
+const COMPANION_GUIDE_SLUGS: Record<string, string> = {
+  'password-protect-pdf-files-online': 'how-to-remove-password-from-pdf',
+  'how-to-remove-password-from-pdf': 'password-protect-pdf-files-online',
+  'how-to-add-watermark-to-pdf': 'remove-watermark-from-pdf-cleanly',
+  'remove-watermark-from-pdf-cleanly': 'how-to-add-watermark-to-pdf',
+  'convert-pdf-to-editable-word-online': 'extract-text-from-image-to-word',
+  'extract-text-from-image-to-word': 'convert-pdf-to-editable-word-online',
 };
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -118,22 +100,34 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = blog.canonicalUrl || `${SITE_URL}/blog/${blog.slug}`;
+  const publishedAt = blog.publishedAt || blog.datePublished || '2025-10-18T00:00:00.000Z';
+  const updatedAt = blog.updatedAt || blog.dateModified || publishedAt;
 
   return {
     title: blog.metaTitle,
     description: blog.metaDescription,
-        alternates: {
+    alternates: {
       canonical: canonicalUrl,
     },
-        openGraph: {
+    robots: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+      },
+    },
+    openGraph: {
       title: `${blog.metaTitle} | Compixor`,
       description: blog.metaDescription,
       url: canonicalUrl,
       siteName: 'Compixor AI',
       type: 'article',
       locale: 'en_US',
-      publishedTime: blog.datePublished || '2025-10-18T00:00:00.000Z',
-      modifiedTime: blog.dateModified || '2025-10-18T00:00:00.000Z',
+      publishedTime: publishedAt,
+      modifiedTime: updatedAt,
       images: [
         {
           url: blog.thumbnail
@@ -168,6 +162,10 @@ export default function BlogPostPage({ params }: PageProps) {
   const IconComponent = iconMap[blog.icon] || FileText;
   const relatedArticles = getRelatedBlogs(blog.slug, 11);
   const canonicalUrl = blog.canonicalUrl || `${SITE_URL}/blog/${blog.slug}`;
+  const publishedAt = blog.publishedAt || blog.datePublished || '2025-10-18T00:00:00.000Z';
+  const updatedAt = blog.updatedAt || blog.dateModified || publishedAt;
+  const companionSlug = COMPANION_GUIDE_SLUGS[blog.slug];
+  const companionGuide = companionSlug ? getBlogBySlug(companionSlug) : undefined;
   const shareUrls = getShareUrls(canonicalUrl, blog.title);
   const toolSlug = blog.toolPath ? blog.toolPath.replace('/tools/', '') : '';
   const privacyConfig = getToolPrivacy(toolSlug);
@@ -202,8 +200,8 @@ export default function BlogPostPage({ params }: PageProps) {
         ? `${SITE_URL}${blog.thumbnail}`
         : `${SITE_URL}/brand/logo-512.png`,
     ],
-    datePublished: blog.datePublished || '2025-10-18T00:00:00.000Z',
-    dateModified: blog.dateModified || '2025-10-18T00:00:00.000Z',
+    datePublished: publishedAt,
+    dateModified: updatedAt,
     author: {
       '@type': 'Person',
       name: 'Haroon Ali',
@@ -472,35 +470,31 @@ export default function BlogPostPage({ params }: PageProps) {
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/80">
               <Calendar className="w-3.5 h-3.5" />
               <span>
-                {blog.datePublished
-                  ? new Date(blog.datePublished).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })
-                  : 'Nov 8, 2026'}
-              </span>
-              {blog.dateModified &&
-                blog.datePublished &&
-                new Date(blog.dateModified).toLocaleDateString('en-US', {
+                {new Date(publishedAt).toLocaleDateString('en-US', {
                   month: 'short',
                   day: 'numeric',
                   year: 'numeric',
-                }) !==
-                  new Date(blog.datePublished).toLocaleDateString('en-US', {
+                })}
+              </span>
+              {new Date(updatedAt).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+              }) !==
+                new Date(publishedAt).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                }) && (
+                <span className="text-zinc-400 dark:text-zinc-500">
+                  • Updated:{' '}
+                  {new Date(updatedAt).toLocaleDateString('en-US', {
                     month: 'short',
                     day: 'numeric',
                     year: 'numeric',
-                  }) && (
-                  <span className="text-zinc-400 dark:text-zinc-500">
-                    • Updated:{' '}
-                    {new Date(blog.dateModified).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
-                  </span>
-                )}
+                  })}
+                </span>
+              )}
             </span>
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/80">
               <Clock className="w-3.5 h-3.5" />
@@ -989,7 +983,7 @@ export default function BlogPostPage({ params }: PageProps) {
 
 
             {/* Direct Cross-Link to Paired Guide */}
-            {DIRECT_RELATED_GUIDES[blog.slug] && (
+            {companionGuide && (
               <div className="my-8 p-4 sm:p-5 rounded-2xl bg-zinc-50/90 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-700/80 flex items-center justify-between gap-4 not-prose shadow-sm">
                 <div className="flex items-center gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
@@ -1000,10 +994,10 @@ export default function BlogPostPage({ params }: PageProps) {
                       Related Companion Guide
                     </p>
                     <Link
-                      href={DIRECT_RELATED_GUIDES[blog.slug].href}
+                      href={`/blog/${companionGuide.slug}`}
                       className="text-sm sm:text-base font-bold text-zinc-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors inline-block min-h-[44px] py-1.5"
                     >
-                      {DIRECT_RELATED_GUIDES[blog.slug].title} &rarr;
+                      {companionGuide.title} &rarr;
                     </Link>
                   </div>
                 </div>

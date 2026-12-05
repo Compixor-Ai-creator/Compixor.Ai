@@ -1724,6 +1724,20 @@ export function getToolMetadata(slug: ToolSlug): Metadata {
       description: tool.description,
       images: [ogImageUrl],
     },
+    robots: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
   };
 }
 

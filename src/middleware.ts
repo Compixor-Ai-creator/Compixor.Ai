@@ -15,7 +15,7 @@ export function middleware(request: NextRequest) {
     url.protocol = 'https';
     url.host = SITE_HOST;
     url.port = '';
-    return NextResponse.redirect(url, 301);
+    return NextResponse.redirect(url, 308);
   }
 
   const response = NextResponse.next();

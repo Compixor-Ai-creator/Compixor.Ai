@@ -29,6 +29,20 @@ export const metadata: Metadata = {
     description: 'Contact Compixor AI support for tool assistance, feature requests, or technical inquiries.',
     images: [`${SITE_URL}/brand/logo-512.png`],
   },
+  robots: {
+    index: true,
+    follow: true,
+    'max-video-preview': -1,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 const contactSchema = {

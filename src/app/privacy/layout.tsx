@@ -33,6 +33,20 @@ export const metadata: Metadata = {
       'Learn how Compixor AI handles file processing, technical information, browser storage, and third-party processing across its document tools.',
     images: [`${SITE_URL}/images/og-banner-v2.png`],
   },
+  robots: {
+    index: true,
+    follow: true,
+    'max-video-preview': -1,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function PrivacyLayout({
