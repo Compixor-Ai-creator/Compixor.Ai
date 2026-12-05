@@ -1,21 +1,22 @@
 import type { Metadata } from 'next';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Terms of Service - Free Private PDF Tools',
   description: 'Read Compixor AI terms of service. Learn about permitted use, zero-upload architecture, and full copyright ownership of your processed documents.',
   alternates: {
-    canonical: 'https://compixor-ai.cloud/terms',
+    canonical: `${SITE_URL}/terms`,
   },
   openGraph: {
     title: 'Terms of Service — Free Client-Side Utilities | Compixor AI',
     description:
       'Read Compixor AI terms of service. Learn about permitted use, zero-upload architecture, and full copyright ownership of your processed documents and assets.',
-    url: 'https://compixor-ai.cloud/terms',
+    url: `${SITE_URL}/terms`,
     type: 'website',
     images: [
       {
-        url: 'https://compixor-ai.cloud/images/og-banner-v2.png',
+        url: `${SITE_URL}/images/og-banner-v2.png`,
         width: 1200,
         height: 630,
         alt: 'Compixor AI Terms of Service',
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     title: 'Terms of Service — Free Client-Side Utilities | Compixor AI',
     description:
       'Read Compixor AI terms of service. Learn about permitted use, zero-upload architecture, and full copyright ownership of your processed documents and assets.',
-    images: ['https://compixor-ai.cloud/images/og-banner-v2.png'],
+    images: [`${SITE_URL}/images/og-banner-v2.png`],
   },
 };
 
@@ -40,8 +41,8 @@ export default function TermsLayout({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: 'Home', url: 'https://compixor-ai.cloud/' },
-          { name: 'Terms of Service', url: 'https://compixor-ai.cloud/terms' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Terms of Service', url: `${SITE_URL}/terms` },
         ]}
       />
       {children}

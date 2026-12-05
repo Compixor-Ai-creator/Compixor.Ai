@@ -1,6 +1,7 @@
 export const dynamic = 'force-static';
 import React from 'react';
 import Link from 'next/link';
+import { SITE_URL } from '@/lib/config';
 import {
   ShieldCheck,
   Lock,
@@ -365,7 +366,7 @@ export default function PrivacyPage() {
                 href="/contact"
                 className="text-brand-600 dark:text-brand-400 font-medium hover:underline"
               >
-                https://compixor-ai.cloud/contact
+                {`${SITE_URL}/contact`}
               </Link>
             </p>
             <p>

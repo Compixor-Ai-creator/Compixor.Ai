@@ -63,21 +63,21 @@ describe('adminAuth security', () => {
 
 describe('CSRF same-origin validation', () => {
   it('allows matching origin and host', () => {
-    const req = new Request('https://compixor-ai.cloud/api/admin/auth', {
+    const req = new Request('https://www.compixor-ai.cloud/api/admin/auth', {
       method: 'POST',
       headers: {
-        host: 'compixor-ai.cloud',
-        origin: 'https://compixor-ai.cloud',
+        host: 'www.compixor-ai.cloud',
+        origin: 'https://www.compixor-ai.cloud',
       },
     });
     assert.equal(isValidSameOrigin(req), true);
   });
 
   it('rejects mismatched cross-site origin', () => {
-    const req = new Request('https://compixor-ai.cloud/api/admin/auth', {
+    const req = new Request('https://www.compixor-ai.cloud/api/admin/auth', {
       method: 'POST',
       headers: {
-        host: 'compixor-ai.cloud',
+        host: 'www.compixor-ai.cloud',
         origin: 'https://evil.example',
       },
     });
@@ -85,10 +85,10 @@ describe('CSRF same-origin validation', () => {
   });
 
   it('rejects mismatched referer when origin is absent', () => {
-    const req = new Request('https://compixor-ai.cloud/api/admin/auth', {
+    const req = new Request('https://www.compixor-ai.cloud/api/admin/auth', {
       method: 'POST',
       headers: {
-        host: 'compixor-ai.cloud',
+        host: 'www.compixor-ai.cloud',
         referer: 'https://evil.example/attack.html',
       },
     });
@@ -96,10 +96,10 @@ describe('CSRF same-origin validation', () => {
   });
 
   it('allows non-browser requests without origin or referer', () => {
-    const req = new Request('https://compixor-ai.cloud/api/feedback', {
+    const req = new Request('https://www.compixor-ai.cloud/api/feedback', {
       method: 'POST',
       headers: {
-        host: 'compixor-ai.cloud',
+        host: 'www.compixor-ai.cloud',
       },
     });
     assert.equal(isValidSameOrigin(req), true);

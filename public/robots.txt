@@ -1,4 +1,4 @@
-# robots.txt for Compixor (https://compixor-ai.cloud)
+# robots.txt for Compixor (https://www.compixor-ai.cloud)
 User-agent: *
 Allow: /
 Disallow: /admin
@@ -44,4 +44,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://compixor-ai.cloud/sitemap.xml
+Sitemap: https://www.compixor-ai.cloud/sitemap.xml

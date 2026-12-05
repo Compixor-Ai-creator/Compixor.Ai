@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ToolFeedback from '@/components/ToolFeedback';
 import { incrementFilesDone } from '@/lib/feedbackCounter';
 import { buildWifiQrPayload } from '@/lib/wifiQr';
+import { SITE_URL } from '@/lib/config';
 import { QrCode,
   Link as LinkIcon,
   Type,
@@ -379,7 +380,7 @@ export default function QrGeneratorStudio() {
   const [activeTab, setActiveTab] = useState<TabType>('url');
 
   // Input states
-  const [urlInput, setUrlInput] = useState('https://compixor-ai.cloud');
+  const [urlInput, setUrlInput] = useState(SITE_URL);
   const [waPhone, setWaPhone] = useState('');
   const [waMessage, setWaMessage] = useState('Hi! I am contacting you via Compixor QR.');
 
@@ -527,7 +528,7 @@ export default function QrGeneratorStudio() {
   const getQrValue = (): string => {
     switch (activeTab) {
       case 'url':
-        return urlInput.trim() || 'https://compixor-ai.cloud';
+        return urlInput.trim() || SITE_URL;
       case 'whatsapp': {
         const cleanPhone = waPhone.replace(/[^\d+]/g, '').replace(/^\+/, '');
         const encodedMsg = encodeURIComponent(waMessage.trim());
@@ -560,7 +561,7 @@ export default function QrGeneratorStudio() {
       case 'phone':
         return `tel:${phoneNum.replace(/\s+/g, '')}`;
       default:
-        return 'https://compixor-ai.cloud';
+        return SITE_URL;
     }
   };
 

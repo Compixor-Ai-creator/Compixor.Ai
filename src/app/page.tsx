@@ -27,6 +27,7 @@ import { tools } from '@/data/tools';
 import '@/components/landing/sections.css';
 import { REVEAL } from '@/lib/reveal';
 import { handleSpotlightMove } from '@/lib/spotlight';
+import { SITE_URL } from '@/lib/config';
 
 const trustSignals = [
   {
@@ -262,8 +263,8 @@ export default function HomePage() {
       {/* Breadcrumb JSON-LD schema (visual breadcrumb omitted on home to match target design) */}
       <BreadcrumbJsonLd
         items={[
-          { name: 'Home', url: 'https://compixor-ai.cloud' },
-          { name: 'All PDF, Word and Photo Tools', url: 'https://compixor-ai.cloud/#tools' },
+          { name: 'Home', url: SITE_URL },
+          { name: 'All PDF, Word and Photo Tools', url: `${SITE_URL}/#tools` },
         ]}
       />
 

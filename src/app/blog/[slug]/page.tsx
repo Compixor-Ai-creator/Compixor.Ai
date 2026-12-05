@@ -44,7 +44,7 @@ import {
   WhatsAppIcon,
   FacebookIcon,
 } from '@/components/SocialIcons';
-import { getShareUrls } from '@/lib/config';
+import { getShareUrls, SITE_URL } from '@/lib/config';
 import { getToolPrivacy } from '@/data/toolsPrivacy';
 
 interface PageProps {
@@ -117,7 +117,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const canonicalUrl = blog.canonicalUrl || `https://compixor-ai.cloud/blog/${blog.slug}`;
+  const canonicalUrl = blog.canonicalUrl || `${SITE_URL}/blog/${blog.slug}`;
 
   return {
     title: blog.metaTitle,
@@ -137,8 +137,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: [
         {
           url: blog.thumbnail
-            ? `https://compixor-ai.cloud${blog.thumbnail}`
-            : 'https://compixor-ai.cloud/brand/logo-512.png',
+            ? `${SITE_URL}${blog.thumbnail}`
+            : `${SITE_URL}/brand/logo-512.png`,
           width: 1200,
           height: 630,
           alt: blog.title,
@@ -151,8 +151,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: blog.metaDescription,
       images: [
         blog.thumbnail
-          ? `https://compixor-ai.cloud${blog.thumbnail}`
-          : 'https://compixor-ai.cloud/brand/logo-512.png',
+          ? `${SITE_URL}${blog.thumbnail}`
+          : `${SITE_URL}/brand/logo-512.png`,
       ],
     },
   };
@@ -167,7 +167,7 @@ export default function BlogPostPage({ params }: PageProps) {
 
   const IconComponent = iconMap[blog.icon] || FileText;
   const relatedArticles = getRelatedBlogs(blog.slug, 11);
-  const canonicalUrl = blog.canonicalUrl || `https://compixor-ai.cloud/blog/${blog.slug}`;
+  const canonicalUrl = blog.canonicalUrl || `${SITE_URL}/blog/${blog.slug}`;
   const shareUrls = getShareUrls(canonicalUrl, blog.title);
   const toolSlug = blog.toolPath ? blog.toolPath.replace('/tools/', '') : '';
   const privacyConfig = getToolPrivacy(toolSlug);
@@ -199,15 +199,15 @@ export default function BlogPostPage({ params }: PageProps) {
     description: blog.metaDescription,
     image: [
       blog.thumbnail
-        ? `https://compixor-ai.cloud${blog.thumbnail}`
-        : 'https://compixor-ai.cloud/brand/logo-512.png',
+        ? `${SITE_URL}${blog.thumbnail}`
+        : `${SITE_URL}/brand/logo-512.png`,
     ],
     datePublished: blog.datePublished || '2025-10-18T00:00:00.000Z',
     dateModified: blog.dateModified || '2025-10-18T00:00:00.000Z',
     author: {
       '@type': 'Person',
       name: 'Haroon Ali',
-      url: 'https://compixor-ai.cloud/about',
+      url: `${SITE_URL}/about`,
       jobTitle: 'Founder & Lead Developer',
     },
     publisher: {
@@ -215,7 +215,7 @@ export default function BlogPostPage({ params }: PageProps) {
       name: 'Compixor AI',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://compixor-ai.cloud/brand/logo-512.png',
+        url: `${SITE_URL}/brand/logo-512.png`,
       },
     },
     mainEntityOfPage: {
@@ -245,13 +245,13 @@ export default function BlogPostPage({ params }: PageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://compixor-ai.cloud',
+        item: SITE_URL,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://compixor-ai.cloud/blog',
+        item: `${SITE_URL}/blog`,
       },
       {
         '@type': 'ListItem',
@@ -270,8 +270,8 @@ export default function BlogPostPage({ params }: PageProps) {
           name: blog.title,
           description: blog.metaDescription,
           image: blog.thumbnail
-            ? `https://compixor-ai.cloud${blog.thumbnail}`
-            : 'https://compixor-ai.cloud/brand/logo-512.png',
+            ? `${SITE_URL}${blog.thumbnail}`
+            : `${SITE_URL}/brand/logo-512.png`,
           step: blog.content.steps.map((s) => ({
             '@type': 'HowToStep',
             position: s.stepNumber,
@@ -287,7 +287,7 @@ export default function BlogPostPage({ params }: PageProps) {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         name: 'Compixor AI Passport Photo Maker',
-        url: 'https://compixor-ai.cloud/tools/passport-photo',
+        url: `${SITE_URL}/tools/passport-photo`,
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'All (Web Browser)',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -305,7 +305,7 @@ export default function BlogPostPage({ params }: PageProps) {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         name: 'Compixor AI Custom QR Code Generator with Logo',
-        url: 'https://compixor-ai.cloud/tools/qr-generator',
+        url: `${SITE_URL}/tools/qr-generator`,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'All (Web Browser)',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -324,7 +324,7 @@ export default function BlogPostPage({ params }: PageProps) {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         name: 'Compixor AI PDF Organizer: Merge & Split Pages',
-        url: 'https://compixor-ai.cloud/tools/pdf-organizer',
+        url: `${SITE_URL}/tools/pdf-organizer`,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'All (Web Browser)',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -343,7 +343,7 @@ export default function BlogPostPage({ params }: PageProps) {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         name: 'Compixor AI PDF Compressor Online',
-        url: 'https://compixor-ai.cloud/tools/pdf-compressor',
+        url: `${SITE_URL}/tools/pdf-compressor`,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'All (Web Browser)',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -364,7 +364,7 @@ export default function BlogPostPage({ params }: PageProps) {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         name: 'Compixor AI Full DP Maker for All Social Media',
-        url: 'https://compixor-ai.cloud/tools/full-dp-maker',
+        url: `${SITE_URL}/tools/full-dp-maker`,
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'All (Web Browser)',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -382,7 +382,7 @@ export default function BlogPostPage({ params }: PageProps) {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         name: `Compixor AI ${blog.title}`,
-        url: `https://compixor-ai.cloud${blog.toolPath}`,
+        url: `${SITE_URL}${blog.toolPath}`,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'All (Web Browser)',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

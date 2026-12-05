@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type React from 'react';
 import type { LucideIcon } from 'lucide-react';
 import FullDpIcon from '@/components/FullDpIcon';
+import { SITE_URL } from './config';
 import {
   FileText,
   FileArchive,
@@ -79,7 +80,7 @@ export interface HomepageSeoData {
   faqs: FaqItem[];
 }
 
-export const BASE_URL = 'https://compixor-ai.cloud';
+export const BASE_URL = SITE_URL;
 export const AUTHOR_NAME = 'Haroon Ali';
 export const OG_IMAGE_URL = `${BASE_URL}/images/og-banner-v2.png`;
 

@@ -1,3 +1,5 @@
+import { SITE_URL } from "./config";
+
 export interface BlogItem {
   toolName?: string;
   ctaLabel?: string;
@@ -61,7 +63,7 @@ export const blogsData: BlogItem[] = [
     targetKeyword: "passport size photo maker online free, passport photo size pakistan nadra, change photo background to white online free, passport size photo kaise banayen",
     metaTitle: "Passport & NADRA Photo Size Guide (35x45mm)",
     metaDescription: "Master official Pakistan passport, NADRA CNIC, and PAK-ID online photo requirements. Exact 35x45 mm specs, white vs blue background, 300 DPI print guidelines.",
-    canonicalUrl: "https://compixor-ai.cloud/blog/passport-size-photo-maker-online-free",
+    canonicalUrl: `${SITE_URL}/blog/passport-size-photo-maker-online-free`,
     datePublished: "2025-10-18T00:00:00.000Z",
     dateModified: "2025-10-20T11:30:00.000Z",
     excerpt: "Need a compliant passport, visa, or national ID photo fast? Using our passport size photo maker online free, you can remove backgrounds automatically with AI, select official country dimensions, and download print-ready sheets at 300 DPI with zero watermarks.",
@@ -284,7 +286,7 @@ export const blogsData: BlogItem[] = [
     targetKeyword: "how to set full dp on whatsapp without cropping, whatsapp dp without cropping, full dp maker whatsapp, full size dp whatsapp, whatsapp dp size, square photo for whatsapp without crop",
     metaTitle: "Set Full DP on WhatsApp Without Cropping",
     metaDescription: "Learn how to set full DP on WhatsApp without cropping heads or group photos. 1080×1080 vs 640×640, safe zones, Android & iPhone steps + free private tool.",
-    canonicalUrl: "https://compixor-ai.cloud/blog/how-to-set-full-dp-on-whatsapp-without-cropping",
+    canonicalUrl: `${SITE_URL}/blog/how-to-set-full-dp-on-whatsapp-without-cropping`,
     keyTakeaways: "Fit any portrait or landscape photo as a full-size profile picture on WhatsApp, Instagram, Facebook, LinkedIn, and X without cropping using Compixor's free Full DP Maker. By expanding your image onto a 1080 × 1080 square canvas with an ambient frosted blur background, you prevent social apps from cutting off heads, outfits, or friends while preserving crisp HD clarity. 100% In-Browser / Client-Side (HTML5 Canvas)—files are NEVER uploaded, zero data leaves your device, with no signup, no watermarks, and offline support.",
     datePublished: "2025-01-15T00:00:00.000Z",
     dateModified: "2025-10-31T00:00:00.000Z",
@@ -542,7 +544,7 @@ export const blogsData: BlogItem[] = [
     targetKeyword: "how to create custom qr code with logo online free, qrcode monkey free alternative, canva qr code generator, how to make a qr code for a link, qr code generator free no expiration, qr code generator for location, upi qr code generator, free qr code generator no sign up",
     metaTitle: "How to Create a Custom QR Code with Logo",
     metaDescription: "Step-by-step guide to creating custom QR codes with logos. Learn Reed-Solomon error correction, static vs dynamic codes, and vector SVG export.",
-    canonicalUrl: "https://compixor-ai.cloud/blog/how-to-create-custom-qr-code-with-logo",
+    canonicalUrl: `${SITE_URL}/blog/how-to-create-custom-qr-code-with-logo`,
     keyTakeaways: "Create a static QR code with an optional logo in your browser. Static codes have no generator-imposed expiry, but the destination must stay active and the design must remain scannable. Test the final code before printing.",
     datePublished: "2025-10-18T00:00:00.000Z",
     dateModified: "2025-10-24T00:00:00.000Z",
@@ -766,7 +768,7 @@ export const blogsData: BlogItem[] = [
     targetKeyword: "how to compress pdf without losing quality, compress pdf online free, reduce pdf file size, compress pdf for email, client side pdf compressor",
     metaTitle: "How to Compress a PDF Without Losing Quality",
     metaDescription: "Discover how mixed raster content decomposition and stream optimization compress PDF files drastically while preserving razor-sharp vectors.",
-    canonicalUrl: "https://compixor-ai.cloud/blog/how-to-compress-pdf-without-losing-quality",
+    canonicalUrl: `${SITE_URL}/blog/how-to-compress-pdf-without-losing-quality`,
     keyTakeaways: "Compress PDF documents to smaller file sizes without noticeable visual degradation by downsampling oversized embedded raster images and applying deflate stream compression. Compixor's free compressor runs directly in browser memory, stripping redundant metadata and optimizing image streams while preserving vector fonts and text sharpness without server uploads.",
     datePublished: "2025-10-18T00:00:00.000Z",
     dateModified: "2025-10-24T00:00:00.000Z",
@@ -916,7 +918,7 @@ export const blogsData: BlogItem[] = [
     targetKeyword: "how to merge and split pdf files online, combine pdf pages free, split pdf into pages, pdf page organizer client side, merge pdf without watermark",
     metaTitle: "How to Merge and Split PDFs Online (No Upload)",
     metaDescription: "Rearrange, combine, and split PDF documents directly inside your browser memory. Enjoy total file confidentiality with zero server uploads.",
-    canonicalUrl: "https://compixor-ai.cloud/blog/how-to-merge-and-split-pdf-files-online",
+    canonicalUrl: `${SITE_URL}/blog/how-to-merge-and-split-pdf-files-online`,
     keyTakeaways: "Merge multiple PDF documents or split large files into custom page ranges instantly using Compixor's browser-based PDF organizer. Because operations execute locally in your browser memory via WebAssembly and pdf-lib, your sensitive financial, legal, or personal documents never upload to cloud servers, ensuring strict privacy and zero watermarks.",
     datePublished: "2025-10-18T00:00:00.000Z",
     dateModified: "2025-10-24T00:00:00.000Z",

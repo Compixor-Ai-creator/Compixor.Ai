@@ -204,7 +204,7 @@ export default function RootLayout({
         />
         
         {/* AI & GEO Discovery */}
-        <link rel="sitemap" type="application/xml" title="Sitemap" href="https://compixor-ai.cloud/sitemap.xml" />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href={`${BASE_URL}/sitemap.xml`} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         {/* JSON-LD Structured Data: WebSite, Organization & ItemList */}
         {homeSchemas.map((schema, index) => (

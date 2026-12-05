@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: {
@@ -8,17 +9,17 @@ export const metadata: Metadata = {
   description:
     'Read Compixor AI’s Privacy Policy to understand file processing, technical logs, browser storage, third-party services, and how our PDF and document tools handle data.',
   alternates: {
-    canonical: 'https://compixor-ai.cloud/privacy',
+    canonical: `${SITE_URL}/privacy`,
   },
   openGraph: {
     title: 'Compixor AI Privacy Policy',
     description:
       'Learn how Compixor AI handles file processing, technical information, browser storage, and third-party processing across its document tools.',
-    url: 'https://compixor-ai.cloud/privacy',
+    url: `${SITE_URL}/privacy`,
     type: 'website',
     images: [
       {
-        url: 'https://compixor-ai.cloud/images/og-banner-v2.png',
+        url: `${SITE_URL}/images/og-banner-v2.png`,
         width: 1200,
         height: 630,
         alt: 'Compixor AI Privacy Policy',
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     title: 'Compixor AI Privacy Policy',
     description:
       'Learn how Compixor AI handles file processing, technical information, browser storage, and third-party processing across its document tools.',
-    images: ['https://compixor-ai.cloud/images/og-banner-v2.png'],
+    images: [`${SITE_URL}/images/og-banner-v2.png`],
   },
 };
 
@@ -43,8 +44,8 @@ export default function PrivacyLayout({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: 'Home', url: 'https://compixor-ai.cloud/' },
-          { name: 'Privacy Policy', url: 'https://compixor-ai.cloud/privacy' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Privacy Policy', url: `${SITE_URL}/privacy` },
         ]}
       />
       {children}

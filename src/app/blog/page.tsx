@@ -4,24 +4,25 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight, Sparkles } from 'lucide-react';
 import BlogFilter from '@/components/BlogFilter';
+import { SITE_URL } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Free PDF, Word & Media Guides & Tutorials',
   description:
     'Step-by-step guides on private PDF compression, password security, 300 DPI passport photos, full WhatsApp DPs, and custom QR codes.',
   alternates: {
-    canonical: 'https://compixor-ai.cloud/blog',
+    canonical: `${SITE_URL}/blog`,
   },
   openGraph: {
     title: 'Free PDF, Word & Media Guides & Tutorials | Compixor',
     description:
       'Step-by-step guides on private PDF compression, password security, 300 DPI passport photos, full WhatsApp DPs, and custom QR codes.',
-    url: 'https://compixor-ai.cloud/blog',
+    url: `${SITE_URL}/blog`,
     siteName: 'Compixor AI',
     type: 'website',
     images: [
       {
-        url: 'https://compixor-ai.cloud/brand/logo-512.png',
+        url: `${SITE_URL}/brand/logo-512.png`,
         width: 512,
         height: 512,
         alt: 'Compixor AI Guides & Tutorials',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Free PDF, Word & Media Guides & Tutorials | Compixor',
     description:
       'Step-by-step guides on private PDF compression, password security, 300 DPI passport photos, full WhatsApp DPs, and custom QR codes.',
-    images: ['https://compixor-ai.cloud/brand/logo-512.png'],
+    images: [`${SITE_URL}/brand/logo-512.png`],
   },
 };
 
@@ -43,7 +44,7 @@ const blogIndexSchema = {
   '@type': 'CollectionPage',
   name: 'Compixor AI Blog & Guides',
   description: 'Step-by-step guides on private PDF compression, password security, 300 DPI passport photos, full WhatsApp DPs, and custom QR codes.',
-  url: 'https://compixor-ai.cloud/blog',
+  url: `${SITE_URL}/blog`,
 };
 
 const breadcrumbSchema = {
@@ -54,13 +55,13 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://compixor-ai.cloud',
+      item: SITE_URL,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Blog',
-      item: 'https://compixor-ai.cloud/blog',
+      item: `${SITE_URL}/blog`,
     },
   ],
 };

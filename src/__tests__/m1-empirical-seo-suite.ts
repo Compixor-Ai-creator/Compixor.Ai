@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { seoConfig, getToolSchemas, ToolSlug } from '../lib/seo-config';
+import { SITE_URL } from '../lib/config';
 import { getBlogBySlug } from '../lib/blogsData';
 import fs from 'fs';
 import path from 'path';
@@ -26,8 +27,8 @@ test('1. Tool Page Schemas: SoftwareApplication, HowTo (6 steps), FAQPage (12 ut
     'SoftwareApplication schema includes both SoftwareApplication and WebApplication types'
   );
   assert.strictEqual(webApp.name, 'Full DP Maker');
-  assert.strictEqual(webApp.url, 'https://compixor-ai.cloud/tools/full-dp-maker');
-  assert.strictEqual(webApp.image, 'https://compixor-ai.cloud/blog/whatsapp-full-dp-maker-thumbnail.webp');
+  assert.strictEqual(webApp.url, `${SITE_URL}/tools/full-dp-maker`);
+  assert.strictEqual(webApp.image, `${SITE_URL}/blog/whatsapp-full-dp-maker-thumbnail.webp`);
   assert.strictEqual(webApp.offers?.price, '0');
   assert.strictEqual(webApp.author?.name, 'Haroon Ali');
   assert.strictEqual(webApp.publisher?.name, 'Compixor AI');

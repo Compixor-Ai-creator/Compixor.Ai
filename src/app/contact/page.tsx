@@ -1,21 +1,22 @@
 import type { Metadata } from 'next';
 import ContactClient from './ContactClient';
+import { SITE_URL } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Contact Compixor Support & Inquiries Team',
   description: 'Contact Compixor AI support for tool assistance, feature requests, or technical inquiries. Email support@compixor-ai.cloud.',
   alternates: {
-    canonical: 'https://compixor-ai.cloud/contact',
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: 'Contact Compixor Support & Inquiries Team | Compixor',
     description: 'Contact Compixor AI support for tool assistance, feature requests, or technical inquiries.',
-    url: 'https://compixor-ai.cloud/contact',
+    url: `${SITE_URL}/contact`,
     siteName: 'Compixor AI',
     type: 'website',
     images: [
       {
-        url: 'https://compixor-ai.cloud/brand/logo-512.png',
+        url: `${SITE_URL}/brand/logo-512.png`,
         width: 512,
         height: 512,
         alt: 'Compixor AI Contact & Support',
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'Contact Compixor Support & Inquiries Team | Compixor',
     description: 'Contact Compixor AI support for tool assistance, feature requests, or technical inquiries.',
-    images: ['https://compixor-ai.cloud/brand/logo-512.png'],
+    images: [`${SITE_URL}/brand/logo-512.png`],
   },
 };
 
@@ -35,11 +36,11 @@ const contactSchema = {
   '@type': 'ContactPage',
   name: 'Contact Us | Compixor AI',
   description: 'Contact Compixor AI support for tool assistance, feature requests, or technical inquiries.',
-  url: 'https://compixor-ai.cloud/contact',
+  url: `${SITE_URL}/contact`,
   mainEntity: {
     '@type': 'Organization',
     name: 'Compixor AI',
-    url: 'https://compixor-ai.cloud',
+    url: SITE_URL,
     email: 'support@compixor-ai.cloud',
   },
 };
@@ -52,13 +53,13 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://compixor-ai.cloud',
+      item: SITE_URL,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Contact',
-      item: 'https://compixor-ai.cloud/contact',
+      item: `${SITE_URL}/contact`,
     },
   ],
 };

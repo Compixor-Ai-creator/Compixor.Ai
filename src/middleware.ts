@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { SITE_HOST } from '@/lib/config';
 
 export function middleware(request: NextRequest) {
   const host = (request.headers.get('host') || '').toLowerCase();
@@ -12,7 +13,7 @@ export function middleware(request: NextRequest) {
   ) {
     const url = request.nextUrl.clone();
     url.protocol = 'https';
-    url.host = 'compixor-ai.cloud';
+    url.host = SITE_HOST;
     url.port = '';
     return NextResponse.redirect(url, 301);
   }

@@ -1,4 +1,5 @@
 ﻿import React from 'react';
+import { SITE_URL } from '@/lib/config';
 
 export interface SoftwareAppSchemaProps {
   name: string;
@@ -37,13 +38,13 @@ export function SoftwareAppJsonLd({
     author: {
       '@type': 'Organization',
       name: 'Compixor AI',
-      url: 'https://compixor-ai.cloud',
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
       name: 'Compixor AI',
-      url: 'https://compixor-ai.cloud',
-      logo: 'https://compixor-ai.cloud/icon.png',
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
     },
   };
 
@@ -170,10 +171,10 @@ export function OrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Compixor AI',
-    url: 'https://compixor-ai.cloud',
+    url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
-      url: 'https://compixor-ai.cloud/icon.png',
+      url: `${SITE_URL}/icon.png`,
       width: 512,
       height: 512,
     },
@@ -186,7 +187,7 @@ export function OrganizationJsonLd() {
       availableLanguage: ['English'],
     },
     sameAs: [
-      'https://compixor-ai.cloud',
+      SITE_URL,
     ],
   };
 

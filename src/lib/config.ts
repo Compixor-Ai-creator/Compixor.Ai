@@ -2,7 +2,8 @@
  * Global Configuration Constants
  */
 
-export const SITE_URL = 'https://compixor-ai.cloud';
+export const SITE_URL = 'https://www.compixor-ai.cloud';
+export const SITE_HOST = 'www.compixor-ai.cloud';
 export const SITE_SHARE_TEXT = 'Free, private online PDF & image tools - Compixor AI';
 export const CONTACT_EMAIL = 'support@compixor-ai.cloud';
 
