@@ -60,7 +60,7 @@ export default function CompetitorAlternativePage({
   const pageUrl = `${SITE_URL}/${config.slug}`;
 
   return (
-    <div className="relative pt-24 pb-20 overflow-x-clip bg-zinc-50/40 dark:bg-[#0B0F1A]">
+    <div className="relative pt-24 pb-20 overflow-x-clip">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: SITE_URL },
