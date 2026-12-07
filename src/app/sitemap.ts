@@ -50,6 +50,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/ilovepdf-alternative`,
+      lastModified: siteBuildDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/smallpdf-alternative`,
+      lastModified: siteBuildDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     ...blogsData.map((blog) => ({
       url: `${baseUrl}/blog/${blog.slug}`,
       lastModified: blog.updatedAt

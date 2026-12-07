@@ -275,6 +275,30 @@ export default function Footer() {
                 </li>
               </ul>
             </div>
+
+            <div>
+              <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
+                Compare
+              </div>
+              <ul className="space-y-3">
+                <li>
+                  <Link
+                    href="/ilovepdf-alternative"
+                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                  >
+                    iLovePDF Alternative
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/smallpdf-alternative"
+                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                  >
+                    Smallpdf Alternative
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
