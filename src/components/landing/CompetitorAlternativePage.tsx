@@ -10,7 +10,6 @@ import {
   Lock,
   Scale,
   ShieldCheck,
-  Sparkles,
   XCircle,
 } from 'lucide-react';
 import { tools } from '@/data/tools';
@@ -29,16 +28,22 @@ export interface CompetitorAlternativeConfig {
   competitorName: string;
   breadcrumbLabel: string;
   badgeText: string;
-  h1Prefix: string;
-  h1Highlight: string;
+  h1: string;
   heroLead: string;
+  decisionSwitchHeading: string;
   decisionSwitchBullets: string[];
+  decisionStayHeading: string;
   decisionStayBullets: string[];
+  comparisonHeading: string;
   comparisonIntro: string;
+  lastCheckedText: string;
   comparisonRows: ComparisonRow[];
+  toolsHeading: string;
+  toolsIntro: string;
   whenToPickTitle: string;
   whenToPickIntro: string;
   whenToPickPoints: { title: string; detail: string }[];
+  faqHeading: string;
   faqs: FaqItem[];
   otherAlternative: {
     href: string;
@@ -55,7 +60,7 @@ export default function CompetitorAlternativePage({
   const pageUrl = `${SITE_URL}/${config.slug}`;
 
   return (
-    <div className="relative pt-24 pb-20 overflow-x-clip">
+    <div className="relative pt-24 pb-20 overflow-x-clip bg-zinc-50/40 dark:bg-[#0B0F1A]">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: SITE_URL },
@@ -68,32 +73,29 @@ export default function CompetitorAlternativePage({
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400"
+          className="flex items-center gap-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400"
         >
           <Link
             href="/"
-            className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            className="hover:text-[#6D28D9] dark:hover:text-purple-300 transition-colors"
           >
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          <span className="text-zinc-900 dark:text-zinc-100 font-medium">
+          <span className="text-zinc-900 dark:text-white font-medium">
             {config.breadcrumbLabel}
           </span>
         </nav>
 
         {/* 1. Hero Section */}
         <header className="text-center max-w-3xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-700 dark:text-brand-300 border border-brand-500/20">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#6D28D9]/10 text-[#6D28D9] dark:text-purple-300 border border-[#6D28D9]/25">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#6D28D9] dark:text-purple-300" />
             <span>{config.badgeText}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black font-display tracking-tight text-zinc-900 dark:text-white leading-[1.12]">
-            {config.h1Prefix}{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-purple-600 to-emerald-600 dark:from-brand-400 dark:via-purple-400 dark:to-emerald-400">
-              {config.h1Highlight}
-            </span>
+            {config.h1}
           </h1>
 
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl mx-auto">
@@ -103,14 +105,14 @@ export default function CompetitorAlternativePage({
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <a
               href="#tools-grid"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-600/20 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm transition-colors"
             >
               <span>Explore All 12 Free Tools</span>
               <ArrowRight className="w-4 h-4" />
             </a>
             <Link
               href="/tools/pdf-compressor"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/5 hover:bg-zinc-50 dark:hover:bg-white/10 text-zinc-900 dark:text-white font-semibold text-sm transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111827] hover:border-[#6D28D9] dark:hover:border-[#6D28D9] text-zinc-900 dark:text-white font-semibold text-sm transition-colors"
             >
               <span>Try PDF Compressor</span>
             </Link>
@@ -119,41 +121,41 @@ export default function CompetitorAlternativePage({
 
         {/* 2. 10-Second Decision Guide */}
         <section aria-labelledby="decision-heading" className="grid md:grid-cols-2 gap-6">
-          <div className="glass-card rounded-2xl p-6 sm:p-7 border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-950/15 space-y-4">
+          <div className="rounded-2xl p-6 sm:p-7 bg-white dark:bg-[#111827] border border-[#6D28D9]/30 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-[#6D28D9]/10 text-[#6D28D9] dark:text-purple-300 flex items-center justify-center">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <h2
                 id="decision-heading"
                 className="text-lg font-bold font-display text-zinc-900 dark:text-white"
               >
-                Switch to Compixor AI if you want:
+                {config.decisionSwitchHeading}
               </h2>
             </div>
             <ul className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
               {config.decisionSwitchBullets.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#6D28D9] dark:text-purple-300 shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="glass-card rounded-2xl p-6 sm:p-7 border-zinc-200/80 dark:border-white/10 space-y-4">
+          <div className="rounded-2xl p-6 sm:p-7 bg-white dark:bg-[#111827] border border-zinc-200 dark:border-zinc-800 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-700 dark:text-purple-300 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center">
                 <Scale className="w-5 h-5" />
               </div>
               <h2 className="text-lg font-bold font-display text-zinc-900 dark:text-white">
-                Stick with {config.competitorName} if you need:
+                {config.decisionStayHeading}
               </h2>
             </div>
             <ul className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
               {config.decisionStayBullets.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <ChevronRight className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
+                  <ChevronRight className="w-4 h-4 text-[#6D28D9] dark:text-purple-300 shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -168,22 +170,25 @@ export default function CompetitorAlternativePage({
               id="comparison-heading"
               className="text-2xl sm:text-3xl font-bold font-display text-zinc-900 dark:text-white"
             >
-              Compixor AI vs {config.competitorName}: Side-by-Side Comparison
+              {config.comparisonHeading}
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
               {config.comparisonIntro}
             </p>
+            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              {config.lastCheckedText}
+            </p>
           </div>
 
-          <div className="glass-card rounded-2xl overflow-hidden border border-zinc-200/80 dark:border-white/10">
+          <div className="rounded-2xl overflow-hidden bg-white dark:bg-[#111827] border border-zinc-200 dark:border-zinc-800">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-zinc-200/80 dark:border-white/10 bg-zinc-50/80 dark:bg-white/[0.03]">
+                  <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60">
                     <th className="py-4 px-5 font-bold font-display text-zinc-900 dark:text-white w-1/4">
                       Feature
                     </th>
-                    <th className="py-4 px-5 font-bold font-display text-brand-700 dark:text-brand-300 w-[37.5%]">
+                    <th className="py-4 px-5 font-bold font-display text-[#6D28D9] dark:text-purple-300 w-[37.5%]">
                       Compixor AI
                     </th>
                     <th className="py-4 px-5 font-bold font-display text-zinc-700 dark:text-zinc-300 w-[37.5%]">
@@ -191,21 +196,21 @@ export default function CompetitorAlternativePage({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-200/60 dark:divide-white/[0.06]">
+                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
                   {config.comparisonRows.map((row) => (
                     <tr
                       key={row.feature}
-                      className="hover:bg-zinc-50/60 dark:hover:bg-white/[0.02] transition-colors"
+                      className="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 transition-colors"
                     >
-                      <td className="py-4 px-5 font-semibold text-zinc-900 dark:text-zinc-100 align-top">
+                      <td className="py-4 px-5 font-semibold text-zinc-900 dark:text-white align-top">
                         {row.feature}
                       </td>
                       <td className="py-4 px-5 text-zinc-700 dark:text-zinc-200 align-top">
                         <div className="flex items-start gap-2">
                           {row.compixorHighlight !== false ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#6D28D9] dark:text-purple-300 shrink-0 mt-0.5" />
                           ) : (
-                            <Cpu className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-0.5" />
+                            <Cpu className="w-4 h-4 text-[#6D28D9] dark:text-purple-300 shrink-0 mt-0.5" />
                           )}
                           <span>{row.compixor}</span>
                         </div>
@@ -222,8 +227,8 @@ export default function CompetitorAlternativePage({
               </table>
             </div>
 
-            <div className="px-5 py-3.5 bg-zinc-50/90 dark:bg-white/[0.02] border-t border-zinc-200/70 dark:border-white/10 text-xs text-zinc-600 dark:text-zinc-400 flex items-start gap-2">
-              <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <div className="px-5 py-3.5 bg-zinc-50 dark:bg-zinc-900/60 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 flex items-start gap-2">
+              <Lock className="w-3.5 h-3.5 text-[#6D28D9] dark:text-purple-300 shrink-0 mt-0.5" />
               <span>
                 <strong>Architecture Transparency:</strong> 9 core utilities (PDF Compress, Merge &amp; Split, Add/Remove Watermark, AES-256 Protect/Unlock, Word Compressor, Full DP Maker, QR Generator) run 100% locally in your browser RAM with zero uploads. Three AI/biometric utilities (PDF to Word, Image to Word OCR, and Passport Photo AI background removal) process files over encrypted HTTPS on dedicated backend APIs with immediate deletion after download.
               </span>
@@ -238,10 +243,10 @@ export default function CompetitorAlternativePage({
               id="tools-heading"
               className="text-2xl sm:text-3xl font-bold font-display text-zinc-900 dark:text-white"
             >
-              Try Compixor AI Tools Directly — No Sign-Up Required
+              {config.toolsHeading}
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              Every tool below opens directly in your browser with no account wall, no watermarks, and no daily task counter.
+              {config.toolsIntro}
             </p>
           </div>
 
@@ -253,20 +258,18 @@ export default function CompetitorAlternativePage({
                 <Link
                   key={tool.id}
                   href={tool.href}
-                  className="group glass-card rounded-2xl p-5 border border-zinc-200/80 dark:border-white/10 hover:border-brand-500/40 dark:hover:border-brand-400/40 transition-all flex flex-col justify-between gap-4"
+                  className="group rounded-2xl p-5 bg-white dark:bg-[#111827] border border-zinc-200 dark:border-zinc-800 hover:border-[#6D28D9] dark:hover:border-[#6D28D9] transition-colors flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <div
-                        className={`w-10 h-10 rounded-xl bg-gradient-to-br ${tool.gradient} text-white flex items-center justify-center shadow-sm`}
-                      >
+                      <div className="w-10 h-10 rounded-xl bg-[#6D28D9] text-white flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span
                         className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
                           isLocal
-                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20'
-                            : 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20'
+                            ? 'bg-[#6D28D9]/10 text-[#6D28D9] dark:text-purple-300 border-[#6D28D9]/25'
+                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700'
                         }`}
                       >
                         {isLocal ? '100% Local RAM' : 'Encrypted HTTPS'}
@@ -274,7 +277,7 @@ export default function CompetitorAlternativePage({
                     </div>
 
                     <div>
-                      <h3 className="font-bold font-display text-zinc-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">
+                      <h3 className="font-bold font-display text-zinc-900 dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-purple-300 transition-colors">
                         {tool.name}
                       </h3>
                       <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
@@ -283,7 +286,7 @@ export default function CompetitorAlternativePage({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs font-semibold text-brand-600 dark:text-brand-400 pt-1">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#6D28D9] dark:text-purple-300 pt-1">
                     <span>Open {tool.label}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
@@ -296,12 +299,11 @@ export default function CompetitorAlternativePage({
         {/* 5. Honest Editorial Section: When to Pick Competitor Instead */}
         <section
           aria-labelledby="when-competitor-heading"
-          className="glass-card rounded-2xl p-6 sm:p-8 border border-zinc-200/80 dark:border-white/10 space-y-5"
+          className="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-zinc-200 dark:border-zinc-800 space-y-5"
         >
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-purple-700 dark:text-purple-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Honest Trade-Offs</span>
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#6D28D9] dark:text-purple-300">
+              Honest Trade-Offs
             </div>
             <h2
               id="when-competitor-heading"
@@ -318,7 +320,7 @@ export default function CompetitorAlternativePage({
             {config.whenToPickPoints.map((point) => (
               <div
                 key={point.title}
-                className="rounded-xl p-4 bg-zinc-50/80 dark:bg-white/[0.03] border border-zinc-200/70 dark:border-white/[0.06] space-y-1.5"
+                className="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-1.5"
               >
                 <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
                   {point.title}
@@ -334,12 +336,12 @@ export default function CompetitorAlternativePage({
         {/* 6. FAQs */}
         <section aria-labelledby="faq-heading" className="space-y-6">
           <div className="flex items-center gap-2.5">
-            <HelpCircle className="w-6 h-6 text-brand-600 dark:text-brand-400" />
+            <HelpCircle className="w-6 h-6 text-[#6D28D9] dark:text-purple-300" />
             <h2
               id="faq-heading"
               className="text-2xl sm:text-3xl font-bold font-display text-zinc-900 dark:text-white"
             >
-              Frequently Asked Questions
+              {config.faqHeading}
             </h2>
           </div>
 
@@ -347,7 +349,7 @@ export default function CompetitorAlternativePage({
             {config.faqs.map((faq) => (
               <div
                 key={faq.q}
-                className="glass-card rounded-2xl p-5 sm:p-6 border border-zinc-200/80 dark:border-white/10 space-y-2"
+                className="rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#111827] border border-zinc-200 dark:border-zinc-800 space-y-2"
               >
                 <h3 className="text-base font-bold font-display text-zinc-900 dark:text-white">
                   {faq.q}
@@ -361,9 +363,9 @@ export default function CompetitorAlternativePage({
         </section>
 
         {/* Cross-Link to Other Alternative Page */}
-        <aside className="glass-card rounded-2xl p-6 border border-brand-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <aside className="rounded-2xl p-6 bg-white dark:bg-[#111827] border border-[#6D28D9]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#6D28D9] dark:text-purple-300">
               Compare More PDF Toolkits
             </div>
             <p className="text-sm font-semibold text-zinc-900 dark:text-white">
@@ -372,7 +374,7 @@ export default function CompetitorAlternativePage({
           </div>
           <Link
             href={config.otherAlternative.href}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600/10 hover:bg-brand-600/20 text-brand-700 dark:text-brand-300 font-semibold text-sm shrink-0 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm shrink-0 transition-colors"
           >
             <span>{config.otherAlternative.label}</span>
             <ExternalLink className="w-3.5 h-3.5" />

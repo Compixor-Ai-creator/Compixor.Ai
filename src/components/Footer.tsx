@@ -49,9 +49,9 @@ export default function Footer() {
   return (
     <footer className="relative mt-24 border-t border-black/[0.06] dark:border-white/[0.06] bg-zinc-50/50 dark:bg-[#0B0F1A]">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="cx-foot__grid">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,minmax(0,1fr))] gap-8 lg:gap-10">
           {/* Brand Column */}
-          <div className="cx-foot__brand space-y-4">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1 space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-purple-600/10 dark:bg-purple-500/20 border border-purple-500/30 flex items-center justify-center">
                 <Image src="/brand/logo-c.png" alt="Compixor AI Logo" width={20} height={20} />
@@ -275,30 +275,31 @@ export default function Footer() {
                 </li>
               </ul>
             </div>
+          </div>
 
-            <div>
-              <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
-                Compare
-              </div>
-              <ul className="space-y-3">
-                <li>
-                  <Link
-                    href="/ilovepdf-alternative"
-                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                  >
-                    iLovePDF Alternative
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/smallpdf-alternative"
-                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                  >
-                    Smallpdf Alternative
-                  </Link>
-                </li>
-              </ul>
+          {/* Compare Column */}
+          <div>
+            <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
+              Compare
             </div>
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  href="/ilovepdf-alternative"
+                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                >
+                  iLovePDF Alternative
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/smallpdf-alternative"
+                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                >
+                  Smallpdf Alternative
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 
