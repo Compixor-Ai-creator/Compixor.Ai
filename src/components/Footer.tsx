@@ -303,6 +303,28 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Dang.ai Verified Badge */}
+        <div className="relative z-20 my-7 sm:my-8">
+          <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-3 font-display">
+            ALSO VISIT
+          </div>
+          <a
+            href="https://dang.ai"
+            target="_blank"
+            rel="dofollow noopener"
+            className="inline-block no-underline"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://assets.dang.ai/badges/dang-verified-dark.png"
+              alt="Verified on DANG!"
+              width={260}
+              height={94}
+              className="block h-9 sm:h-10 w-auto max-w-full border-0 outline-none"
+            />
+          </a>
+        </div>
+
         {/* Architectural SVG Watermark */}
         <div className="footer-watermark pt-12 pb-20 pointer-events-none select-none overflow-visible" aria-hidden="true">
           <svg viewBox="0 0 1000 150" preserveAspectRatio="xMidYMid meet" className="block w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -327,20 +349,6 @@ export default function Footer() {
           </svg>
         </div>
       </div>
-
-      {/* Dang.ai Verified Badge */}
-      <div
-        className="relative z-20 flex justify-center items-center pb-8 px-4"
-        dangerouslySetInnerHTML={{
-          __html: `<a href="https://dang.ai" target="_blank" rel="dofollow noopener" style="display:inline-block;text-decoration:none;">
-<img src="https://assets.dang.ai/badges/dang-verified-dark.png" 
-alt="Verified on DANG!" 
-width="260" 
-height="94" 
-style="display:block;width:260px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;" />
-</a>`,
-        }}
-      />
     </footer>
   );
 }
