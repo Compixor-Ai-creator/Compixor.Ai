@@ -141,7 +141,7 @@ export default function Footer() {
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-9 lg:flex-wrap">
                 {/* Share Compixor */}
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Share Compixor</div>
+                  <div className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Share Compixor</div>
                   <div className="flex items-center gap-2.5 flex-wrap overflow-visible">
                     <a
                       href={shareUrls.linkedIn}
@@ -187,7 +187,7 @@ export default function Footer() {
 
                 {/* Official Open Source Link */}
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Open Source</div>
+                  <div className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Open Source</div>
                   <div className="flex items-center gap-3 overflow-visible">
                     <a
                       href="https://github.com/Compixor-Ai-creator"
@@ -227,59 +227,84 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Company & Help Column */}
+          {/* Company Column */}
+          <div>
+            <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
+              Company
+            </div>
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  href="/about"
+                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                >
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                >
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                >
+                  Blogs &amp; Guides
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/privacy"
+                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                >
+                  Terms of Service
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Compare & Help Column */}
           <div className="space-y-6">
             <div>
               <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
-                Company
+                Compare
               </div>
               <ul className="space-y-3">
                 <li>
                   <Link
-                    href="/about"
+                    href="/ilovepdf-alternative"
                     className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
                   >
-                    About Us
+                    iLovePDF Alternative
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/contact"
+                    href="/smallpdf-alternative"
                     className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
                   >
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
-                </li>
-                <li>
-                  <Link
-                    href="/blog"
-                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                  >
-                    Blogs &amp; Guides
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/privacy"
-                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/terms"
-                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                  >
-                    Terms of Service
+                    Smallpdf Alternative
                   </Link>
                 </li>
               </ul>
@@ -325,31 +350,6 @@ export default function Footer() {
                 </li>
               </ul>
             </div>
-          </div>
-
-          {/* Compare Column */}
-          <div>
-            <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
-              Compare
-            </div>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/ilovepdf-alternative"
-                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                >
-                  iLovePDF Alternative
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/smallpdf-alternative"
-                  className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                >
-                  Smallpdf Alternative
-                </Link>
-              </li>
-            </ul>
           </div>
         </div>
 
