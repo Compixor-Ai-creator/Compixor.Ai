@@ -67,6 +67,10 @@ const smallpdfConfig: CompetitorAlternativeConfig = {
   h1: 'Free Smallpdf Alternative Without Daily Limits',
   heroLead:
     'If you are searching for a Smallpdf alternative without daily limit or Pro trial prompts, Compixor AI runs 9 core PDF, Word, and media tools in your browser RAM with no file upload and no sign-up.',
+  heroImage: {
+    src: '/images/smallpdf-alternative-og.webp',
+    alt: 'Compixor AI free Smallpdf alternative with no daily limit and no signup',
+  },
   decisionSwitchHeading: 'Choose a Smallpdf Alternative No Limit Toolkit If:',
   decisionSwitchBullets: [
     'You hit Smallpdf’s free plan limits as listed on their site at time of writing and want to compress, merge, split, or lock PDFs without waiting 24 hours.',

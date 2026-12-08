@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -30,6 +31,10 @@ export interface CompetitorAlternativeConfig {
   badgeText: string;
   h1: string;
   heroLead: string;
+  heroImage?: {
+    src: string;
+    alt: string;
+  };
   decisionSwitchHeading: string;
   decisionSwitchBullets: string[];
   decisionStayHeading: string;
@@ -118,6 +123,20 @@ export default function CompetitorAlternativePage({
             </Link>
           </div>
         </header>
+
+        {config.heroImage && (
+          <div className="max-w-4xl mx-auto !mt-10 mb-10 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+            <Image
+              src={config.heroImage.src}
+              alt={config.heroImage.alt}
+              width={1200}
+              height={630}
+              priority
+              sizes="(min-width: 1024px) 960px, 100vw"
+              className="w-full h-auto block"
+            />
+          </div>
+        )}
 
         {/* 2. 10-Second Decision Guide */}
         <section aria-labelledby="decision-heading" className="grid md:grid-cols-2 gap-6">

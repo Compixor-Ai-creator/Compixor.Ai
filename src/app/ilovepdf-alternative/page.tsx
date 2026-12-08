@@ -67,6 +67,10 @@ const ilovepdfConfig: CompetitorAlternativeConfig = {
   h1: 'Free iLovePDF Alternative With No File Limit',
   heroLead:
     'Built as an iLovePDF alternative without limit, Compixor AI runs PDF merge, split, compress, watermark, and AES-256 tools directly in your browser RAM—with no 15MB file size cap, zero uploads for core utilities, and no sign-up.',
+  heroImage: {
+    src: '/images/ilovepdf-alternative-og.webp',
+    alt: 'Compixor AI free iLovePDF alternative with no file limit',
+  },
   decisionSwitchHeading: 'Choose This iLovePDF Alternative No Upload Suite If:',
   decisionSwitchBullets: [
     'You handle confidential contracts, IDs, or bank statements and want browser-side privacy instead of uploading files to remote servers.',
