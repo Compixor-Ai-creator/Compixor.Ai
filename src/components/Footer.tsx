@@ -79,7 +79,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Privacy-First card, Share Compixor, and Open Source shifted to brand column */}
+            {/* Privacy-First card */}
             <div className="pt-4 space-y-4 max-w-sm">
               <div className="glass-card p-4 rounded-2xl space-y-2 border-emerald-500/20">
                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 dark:text-emerald-300">
@@ -90,92 +90,142 @@ export default function Footer() {
                   9 tools run locally on your device with zero uploads. Specialized utilities are sent over encrypted HTTPS to our server for processing.
                 </div>
               </div>
-
-              {/* Share Compixor */}
-              <div className="space-y-2">
-                <div className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Share Compixor</div>
-                <div className="flex items-center gap-2.5 flex-wrap overflow-visible">
-                  <a
-                    href={shareUrls.linkedIn}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    aria-label="Share on LinkedIn"
-                    className="social-btn"
-                    style={{ '--glow': '#0A66C2' } as React.CSSProperties}
-                  >
-                    <LinkedInIcon className="w-[18px] h-[18px]" />
-                  </a>
-                  <a
-                    href={shareUrls.x}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    aria-label="Share on X"
-                    className="social-btn social-btn-x"
-                  >
-                    <TwitterXIcon className="w-[18px] h-[18px]" />
-                  </a>
-                  <a
-                    href={shareUrls.whatsApp}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    aria-label="Share on WhatsApp"
-                    className="social-btn"
-                    style={{ '--glow': '#25D366' } as React.CSSProperties}
-                  >
-                    <WhatsAppIcon className="w-[18px] h-[18px]" />
-                  </a>
-                  <a
-                    href={shareUrls.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    aria-label="Share on Facebook"
-                    className="social-btn"
-                    style={{ '--glow': '#1877F2' } as React.CSSProperties}
-                  >
-                    <FacebookIcon className="w-[18px] h-[18px]" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Official Open Source Link */}
-              <div className="space-y-2">
-                <div className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Open Source</div>
-                <div className="flex items-center gap-3 overflow-visible">
-                  <a
-                    href="https://github.com/Compixor-Ai-creator"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="View source on GitHub"
-                    className="social-btn"
-                    style={{ '--glow': '#8b5cf6' } as React.CSSProperties}
-                  >
-                    <GitHubIcon className="w-[18px] h-[18px]" />
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
 
-          {/* 3 Tool Group Columns */}
-          {GROUPS.map((group) => (
-            <div key={group.title}>
-              <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
-                {group.title}
-              </div>
-              <ul className="space-y-3">
-                {group.items.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          {/* PDF Tools Column */}
+          <div>
+            <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
+              {GROUPS[0].title}
             </div>
-          ))}
+            <ul className="space-y-3">
+              {GROUPS[0].items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Word Tools & Image Studio Spanning Container */}
+          <div className="col-span-2 lg:col-span-2">
+            <div className="grid grid-cols-2 gap-8 lg:gap-10">
+              {GROUPS.slice(1).map((group) => (
+                <div key={group.title}>
+                  <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-4 font-display">
+                    {group.title}
+                  </div>
+                  <ul className="space-y-3">
+                    {group.items.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="py-1 text-sm text-[#52525b] dark:text-zinc-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors inline-flex items-center min-h-[36px]"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            {/* Moved Social, Open Source & Dang Badge Blocks */}
+            <div className="mt-8 lg:mt-9 space-y-6">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-9 lg:flex-wrap">
+                {/* Share Compixor */}
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Share Compixor</div>
+                  <div className="flex items-center gap-2.5 flex-wrap overflow-visible">
+                    <a
+                      href={shareUrls.linkedIn}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      aria-label="Share on LinkedIn"
+                      className="social-btn"
+                      style={{ '--glow': '#0A66C2' } as React.CSSProperties}
+                    >
+                      <LinkedInIcon className="w-[18px] h-[18px]" />
+                    </a>
+                    <a
+                      href={shareUrls.x}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      aria-label="Share on X"
+                      className="social-btn social-btn-x"
+                    >
+                      <TwitterXIcon className="w-[18px] h-[18px]" />
+                    </a>
+                    <a
+                      href={shareUrls.whatsApp}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      aria-label="Share on WhatsApp"
+                      className="social-btn"
+                      style={{ '--glow': '#25D366' } as React.CSSProperties}
+                    >
+                      <WhatsAppIcon className="w-[18px] h-[18px]" />
+                    </a>
+                    <a
+                      href={shareUrls.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      aria-label="Share on Facebook"
+                      className="social-btn"
+                      style={{ '--glow': '#1877F2' } as React.CSSProperties}
+                    >
+                      <FacebookIcon className="w-[18px] h-[18px]" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Official Open Source Link */}
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Open Source</div>
+                  <div className="flex items-center gap-3 overflow-visible">
+                    <a
+                      href="https://github.com/Compixor-Ai-creator"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View source on GitHub"
+                      className="social-btn"
+                      style={{ '--glow': '#8b5cf6' } as React.CSSProperties}
+                    >
+                      <GitHubIcon className="w-[18px] h-[18px]" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Dang.ai Verified Badge */}
+              <div className="relative z-20">
+                <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-3 font-display">
+                  ALSO VISIT
+                </div>
+                <a
+                  href="https://dang.ai"
+                  target="_blank"
+                  rel="dofollow noopener"
+                  className="inline-block no-underline"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://assets.dang.ai/badges/dang-verified-dark.png"
+                    alt="Verified on DANG!"
+                    width={260}
+                    height={94}
+                    className="block h-9 sm:h-10 w-auto max-w-full border-0 outline-none"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
 
           {/* Company & Help Column */}
           <div className="space-y-6">
@@ -301,28 +351,6 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-        </div>
-
-        {/* Dang.ai Verified Badge */}
-        <div className="relative z-20 my-7 sm:my-8">
-          <div className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-3 font-display">
-            ALSO VISIT
-          </div>
-          <a
-            href="https://dang.ai"
-            target="_blank"
-            rel="dofollow noopener"
-            className="inline-block no-underline"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://assets.dang.ai/badges/dang-verified-dark.png"
-              alt="Verified on DANG!"
-              width={260}
-              height={94}
-              className="block h-9 sm:h-10 w-auto max-w-full border-0 outline-none"
-            />
-          </a>
         </div>
 
         {/* Architectural SVG Watermark */}
