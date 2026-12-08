@@ -141,7 +141,7 @@ export default function Footer() {
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-9 lg:flex-wrap">
                 {/* Share Compixor */}
                 <div className="space-y-2">
-                  <div className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Share Compixor</div>
+                  <div className="font-bold text-xs tracking-wider text-zinc-900 dark:text-zinc-100 font-display">Share Compixor</div>
                   <div className="flex items-center gap-2.5 flex-wrap overflow-visible">
                     <a
                       href={shareUrls.linkedIn}
@@ -187,7 +187,7 @@ export default function Footer() {
 
                 {/* Official Open Source Link */}
                 <div className="space-y-2">
-                  <div className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Open Source</div>
+                  <div className="font-bold text-xs tracking-wider text-zinc-900 dark:text-zinc-100 font-display">Open Source</div>
                   <div className="flex items-center gap-3 overflow-visible">
                     <a
                       href="https://github.com/Compixor-Ai-creator"
