@@ -3,7 +3,6 @@ export const dynamic = 'force-static';
 import React from 'react';
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/config';
-import { OG_IMAGE_URL } from '@/lib/seo-config';
 import CompetitorAlternativePage, {
   type CompetitorAlternativeConfig,
 } from '@/components/landing/CompetitorAlternativePage';
@@ -31,10 +30,10 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: OG_IMAGE_URL,
+        url: '/images/ilovepdf-alternative-og.jpg',
         width: 1200,
         height: 630,
-        alt: 'Free iLovePDF Alternative With No File Limit — Compixor AI',
+        alt: 'Compixor AI free iLovePDF alternative with no file limit',
       },
     ],
   },
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: [OG_IMAGE_URL],
+    images: ['/images/ilovepdf-alternative-og.jpg'],
   },
   robots: {
     index: true,
