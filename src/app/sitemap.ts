@@ -1,23 +1,17 @@
-import { execFileSync } from 'node:child_process';
-import { MetadataRoute } from 'next';
-import { BASE_URL } from '@/lib/seo-config';
-import { tools } from '@/data/tools';
-import { blogsData } from '@/lib/blogsData';
-
-function getGitLastModified(filePath: string, fallback: Date): Date {
-  try {
-    const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', filePath], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-      timeout: 3000,
-    }).trim();
-    if (!iso) return fallback;
-    const parsed = new Date(iso);
-    return Number.isNaN(parsed.getTime()) ? fallback : parsed;
-  } catch {
-    return fallback;
-  }
-}
+const TOOL_LASTMOD: Record<string, string> = {
+  'pdf-compressor': '2026-12-05T13:50:27.000Z',
+  'pdf-organizer': '2026-12-05T08:00:46.000Z',
+  'pdf-to-word': '2026-12-05T13:50:27.000Z',
+  'add-watermark': '2026-12-05T08:00:46.000Z',
+  'remove-watermark': '2026-12-05T13:50:27.000Z',
+  'protect-pdf': '2026-12-05T08:00:46.000Z',
+  'unlock-pdf': '2026-12-05T13:50:27.000Z',
+  'word-compressor': '2026-12-05T13:50:27.000Z',
+  'img-to-word': '2026-12-05T13:50:27.000Z',
+  'passport-photo': '2026-12-05T13:50:27.000Z',
+  'full-dp-maker': '2026-12-05T13:50:27.000Z',
+  'qr-generator': '2026-12-05T08:00:46.000Z',
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BASE_URL;
@@ -32,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...tools.map((tool) => ({
       url: `${baseUrl}${tool.href}`,
-      lastModified: getGitLastModified(`src/app${tool.href}/page.tsx`, siteBuildDate),
+      lastModified: new Date(TOOL_LASTMOD[tool.id] ?? siteBuildDate.toISOString()),
       changeFrequency: 'daily' as const,
       priority: 0.9,
     })),
