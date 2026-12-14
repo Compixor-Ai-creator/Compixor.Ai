@@ -1,3 +1,8 @@
+import type { MetadataRoute } from 'next';
+import { BASE_URL } from '@/lib/seo-config';
+import { tools } from '@/data/tools';
+import { blogsData } from '@/lib/blogsData';
+
 const TOOL_LASTMOD: Record<string, string> = {
   'pdf-compressor': '2026-12-05T13:50:27.000Z',
   'pdf-organizer': '2026-12-05T08:00:46.000Z',
