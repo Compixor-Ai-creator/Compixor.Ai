@@ -1916,14 +1916,6 @@ export function getHomepageSchemas(): Record<string, any>[] {
     publisher: { '@id': `${BASE_URL}/#organization` },
     inLanguage: 'en',
     image: OG_IMAGE_URL,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${BASE_URL}/?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 
   const webpageSchema = {

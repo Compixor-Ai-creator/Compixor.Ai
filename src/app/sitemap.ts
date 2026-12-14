@@ -1,7 +1,23 @@
+import { execFileSync } from 'node:child_process';
 import { MetadataRoute } from 'next';
 import { BASE_URL } from '@/lib/seo-config';
 import { tools } from '@/data/tools';
 import { blogsData } from '@/lib/blogsData';
+
+function getGitLastModified(filePath: string, fallback: Date): Date {
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', filePath], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 3000,
+    }).trim();
+    if (!iso) return fallback;
+    const parsed = new Date(iso);
+    return Number.isNaN(parsed.getTime()) ? fallback : parsed;
+  } catch {
+    return fallback;
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BASE_URL;
@@ -16,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...tools.map((tool) => ({
       url: `${baseUrl}${tool.href}`,
-      lastModified: siteBuildDate,
+      lastModified: getGitLastModified(`src/app${tool.href}/page.tsx`, siteBuildDate),
       changeFrequency: 'daily' as const,
       priority: 0.9,
     })),

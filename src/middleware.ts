@@ -24,12 +24,14 @@ export function middleware(request: NextRequest) {
   return response;
 }
 
-export const matcher = [
-  /*
-   * Match all request paths except internal static assets:
-   * - _next/static (static files)
-   * - _next/image (image optimization)
-   * - favicon.ico (favicon file)
-   */
-  '/((?!_next/static|_next/image|favicon.ico).*)',
-];
+export const config = {
+  matcher: [
+    /*
+     * Match all request paths except internal static assets and files with extensions:
+     * - _next/static (static files)
+     * - _next/image (image optimization)
+     * - favicon.ico, robots.txt, sitemap.xml, manifest.json, and any *.* asset
+     */
+    '/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml|manifest\\.json|.*\\..*).*)',
+  ],
+};
