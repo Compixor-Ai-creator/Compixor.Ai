@@ -33,7 +33,7 @@ const trustSignals = [
   {
     icon: Lock,
     title: 'Client-Side Execution',
-    description: '9 tools process 100% inside your local browser memory (RAM) with 0 byte server uploads.',
+    description: '9 tools process 100% inside your browser memory with 0 byte server uploads.',
   },
   {
     icon: Zap,
@@ -78,7 +78,7 @@ const howToSteps = [
 const comparisonData = [
   {
     feature: 'File Privacy & Uploads',
-    compixor: 'Zero server uploads; runs 100% in local browser RAM',
+    compixor: '9 tools: zero uploads, 100% in your browser. 3 tools: secure HTTPS, no permanent storage',
     cloud: 'Uploaded to third-party cloud servers overseas',
     desktop: 'Local disk execution; requires full machine access',
   },
@@ -86,7 +86,7 @@ const comparisonData = [
     feature: 'Processing Speed',
     compixor: 'Instant memory-bus speed (milliseconds execution)',
     cloud: 'Slow upload/download queues dependent on broadband',
-    desktop: 'Fast local processing speed',
+    desktop: 'Fast on-device processing speed',
   },
   {
     feature: 'Cost & Paywalls',
@@ -131,12 +131,12 @@ const homeFaqs = [
   {
     id: 'what-is-compixor-faq',
     q: 'What is Compixor and how does it work?',
-    a: 'Compixor is a free web toolkit that lets you fix, merge, shrink, and change PDF, Word, and photo files right in your browser. 9 core tools run directly on your own device with zero uploads, while specialized utilities are sent over encrypted HTTPS to our server for processing.',
+    a: 'Compixor is a free web toolkit that lets you fix, merge, shrink, and change PDF, Word, and photo files right in your browser. 9 core tools run 100% in your browser memory with zero uploads, instantly processing files on your device, while specialized utilities are sent over encrypted HTTPS to our server for processing.',
   },
   {
     id: 'are-files-safe-faq',
     q: 'Are my PDF and Word files safe from data leaks?',
-    a: 'Yes, your files stay safe and private. For our 9 client-side tools, files never leave your device and execute locally in browser RAM. For our 3 server-assisted utilities (PDF to Word, Image to Word, and Passport Photo), files are sent over encrypted HTTPS to our server for processing.',
+    a: 'Yes, your files stay safe and private. For our 9 client-side tools, files never leave your device and execute 100% in your browser memory, instantly processing on your device. For our 3 server-assisted utilities (PDF to Word, Image to Word, and Passport Photo), files are sent over encrypted HTTPS to our server for processing.',
   },
   {
     id: 'what-tools-are-free-faq',
@@ -161,7 +161,7 @@ const homeFaqs = [
   {
     id: 'can-i-work-offline-faq',
     q: 'Can I edit my PDF and photo files without web access?',
-    a: 'Yes, once the page loads in your web browser, our 9 client-side tools (including PDF merge, split, compress, watermark, and DP maker) run locally on your device without internet access. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo) require a quick encrypted HTTPS connection to our server for processing.',
+    a: 'Yes, once the page loads in your web browser, our 9 client-side tools (including PDF merge, split, compress, watermark, and DP maker) run 100% in your browser memory on your device without internet access. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo) require a quick encrypted HTTPS connection to our server for processing.',
   },
   {
     id: 'is-account-needed-faq',
@@ -357,7 +357,7 @@ export default function HomePage() {
                 ? 'Secure server processing'
                 : isServerTool
                 ? 'Secure HTTPS'
-                : (tool.processing === 'local' ? 'Local RAM' : 'Secure HTTPS');
+                : (tool.processing === 'local' ? 'In Your Browser' : 'Secure HTTPS');
               const taglineText = isServerTool ? 'Secure HTTPS · Server processing' : tool.tagline;
               const descriptionText = isServerTool
                 ? tool.description.replace(' with zero data retention', '').replace('with zero data retention', '')
@@ -711,9 +711,7 @@ export default function HomePage() {
             tooldescription="Search Compixor FAQ answers about free PDF, Word, and photo tools"
             className="max-w-xl mx-auto mb-6 relative flex items-center"
           >
-            <label htmlFor="faq-query-input" className="sr-only">
-              Search FAQ
-            </label>
+            <label htmlFor="faq-query-input" className="sr-only">Search FAQ</label>
             <input
               id="faq-query-input"
               name="q"
@@ -722,6 +720,7 @@ export default function HomePage() {
               value={faqSearch}
               onChange={(e) => handleFaqSearch(e.target.value)}
               placeholder="Search questions (e.g., safe files, free tools)..."
+              aria-label="Search FAQ"
               // @ts-expect-error declarative WebMCP attribute
               toolparamdescription="Search keyword"
               data-tool-param-description="Search keyword"

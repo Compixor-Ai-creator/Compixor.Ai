@@ -249,7 +249,7 @@ export default function CompetitorAlternativePage({
             <div className="px-5 py-3.5 bg-zinc-50 dark:bg-zinc-900/60 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 flex items-start gap-2">
               <Lock className="w-3.5 h-3.5 text-[#6D28D9] dark:text-purple-300 shrink-0 mt-0.5" />
               <span>
-                <strong>Architecture Transparency:</strong> 9 core utilities (PDF Compress, Merge &amp; Split, Add/Remove Watermark, AES-256 Protect/Unlock, Word Compressor, Full DP Maker, QR Generator) run 100% locally in your browser RAM with zero uploads. Three AI/biometric utilities (PDF to Word, Image to Word OCR, and Passport Photo AI background removal) process files over encrypted HTTPS on dedicated backend APIs with immediate deletion after download.
+                <strong>Architecture Transparency:</strong> 9 core utilities (PDF Compress, Merge &amp; Split, Add/Remove Watermark, AES-256 Protect/Unlock, Word Compressor, Full DP Maker, QR Generator) run 100% in your browser memory with zero uploads. Three AI/biometric utilities (PDF to Word, Image to Word OCR, and Passport Photo AI background removal) process files over encrypted HTTPS on dedicated backend APIs with immediate deletion after download.
               </span>
             </div>
           </div>

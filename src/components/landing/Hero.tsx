@@ -23,11 +23,11 @@ export default function Hero() {
           <div className="cx-badge cx-rise">
             <Image src="/brand/logo-c.png" alt="Compixor AI Logo" width={22} height={21} />
             <span>
-              All-in-One Private PDF &amp; Image Toolkit <i aria-hidden="true" /> Zero File Storage
+              All-in-One Private PDF &amp; Image Toolkit <i aria-hidden="true" /> Zero File Storage Compixor AI
             </span>
             <span className="cx-live-pill">
               <span className="cx-live-dot" aria-hidden="true" />
-              <span className="font-mono">LOCAL • 0 UPLOADS</span>
+              <span className="font-mono">9 TOOLS • 100% IN BROWSER • 0 UPLOADS</span>
             </span>
           </div>
 
@@ -35,7 +35,7 @@ export default function Hero() {
             className="cx-h1"
             line1={
               <>
-                Free <HandDrawn variant="circle">Private</HandDrawn> PDF, Word &amp;
+                Free <HandDrawn variant="circle">Private</HandDrawn> PDF, Word&nbsp;&amp;
               </>
             }
             line2={
@@ -47,7 +47,7 @@ export default function Hero() {
 
           <p className="cx-sub cx-rise" style={{ animationDelay: "320ms" }}>
               Compixor is a private web toolkit to compress, merge, protect, watermark, and convert
-              documents directly in your browser. 9 tools run locally on your device with zero photo
+              documents directly in your browser. 9 tools run 100% in your browser memory on your device with zero photo
               or document uploads. Specialized utilities (PDF to Word, Image to Word, and Passport
               Photo) process securely over HTTPS with zero permanent file storage.
             </p>
