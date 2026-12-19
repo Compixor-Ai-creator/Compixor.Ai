@@ -3,7 +3,7 @@ import { FaqItem } from '@/components/JsonLd';
 export const homeFaqs: FaqItem[] = [
   {
     q: 'How does Compixor process files privately?',
-    a: '9 of our tools process files locally inside your browser memory with zero uploads. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo background removal) process files securely over encrypted HTTPS with zero permanent storage.',
+    a: '9 of our tools process files 100% in your browser memory with zero uploads, instantly processing on your device. Our 3 specialized utilities (PDF to Word, Image to Word, and Passport Photo background removal) process files securely over encrypted HTTPS with zero permanent storage.',
   },
   {
     q: 'Is there a limit on how many files I can process?',
@@ -56,11 +56,11 @@ export const wordCompressorFaqs: FaqItem[] = [
 export const addWatermarkFaqs: FaqItem[] = [
   {
     q: 'Does this tool upload my documents to any server?',
-    a: 'No. 9 tools run locally on your device with zero photo or document uploads. Specialized utilities (PDF to Word, Image to Word, and Passport Photo) process securely over HTTPS with zero permanent file storage.',
+    a: 'No. 9 tools run 100% in your browser memory on your device with zero photo or document uploads. Specialized utilities (PDF to Word, Image to Word, and Passport Photo) process securely over HTTPS with zero permanent file storage.',
   },
   {
     q: 'Will adding a watermark flatten or rasterize my PDF text?',
-    a: 'No! Unlike tools that convert entire pages into low-resolution JPEG images, Compixor injects native vector text layers and XObjects directly into the PDF content stream. The underlying text remains 100% crisp, vector-sharp, and selectable.',
+    a: 'No! Unlike tools that convert entire pages into low-resolution JPEG images, Compixor injects native vector text layers and XObjects directly into the PDF content stream. The underlying text remains crisp, vector-sharp, and selectable.',
   },
   {
     q: 'Can I customize font, opacity, and rotation of the watermark?',
@@ -75,7 +75,7 @@ export const addWatermarkFaqs: FaqItem[] = [
 export const removeWatermarkFaqs: FaqItem[] = [
   {
     q: 'How does lossless watermark removal work?',
-    a: 'Watermarks created with Compixor are tagged with structured marked content (/Artifact /CompixorWatermark). When removing, our engine strips the dedicated watermark stream while leaving every original page content stream 100% byte-identical.',
+    a: 'Watermarks created with Compixor are tagged with structured marked content (/Artifact /CompixorWatermark). When removing, our engine strips the dedicated watermark stream while leaving every original page content stream byte-identical.',
   },
   {
     q: 'Can I remove watermarks from PDFs created by other software?',
@@ -98,7 +98,7 @@ export const pdfOrganizerFaqs: FaqItem[] = [
   },
   {
     q: 'Are my confidential documents uploaded to any server?',
-    a: 'Never. 9 tools run locally on your device with zero photo or document uploads. Specialized utilities (PDF to Word, Image to Word, and Passport Photo) process securely over HTTPS with zero permanent file storage.',
+    a: 'Never. 9 tools run 100% in your browser memory on your device with zero photo or document uploads. Specialized utilities (PDF to Word, Image to Word, and Passport Photo) process securely over HTTPS with zero permanent file storage.',
   },
   {
     q: 'How does the range input syntax work for splitting?',
@@ -186,7 +186,7 @@ export const qrGeneratorFaqs: FaqItem[] = [
 export const protectPdfFaqs: FaqItem[] = [
   {
     q: 'Can I unlock a PDF if I completely forgot the password?',
-    a: 'No. This tool removes permission/restriction passwords (such as printing or editing blocks) instantly if you know the password. It cannot bypass or guess strong document-open encryptions (where you do not have the password), maintaining strict security boundaries.',
+    a: 'No. This tool removes permission/restriction passwords (such as printing or editing blocks) fast if you know the password. It cannot bypass or guess strong document-open encryptions (where you do not have the password), maintaining strict security boundaries.',
   },
   {
     q: 'Is it legal to unlock my PDF?',
@@ -213,7 +213,7 @@ export const protectPdfFaqs: FaqItem[] = [
 export const unlockPdfFaqs: FaqItem[] = [
   {
     q: 'Can I unlock a PDF if I completely forgot the password?',
-    a: 'No. This tool removes permission/restriction passwords (such as printing or editing blocks) instantly if you know the password. It cannot bypass or guess strong document-open encryptions (where you do not have the password), maintaining strict security boundaries.',
+    a: 'No. This tool removes permission/restriction passwords (such as printing or editing blocks) fast if you know the password. It cannot bypass or guess strong document-open encryptions (where you do not have the password), maintaining strict security boundaries.',
   },
   {
     q: 'Is it legal to unlock my PDF?',

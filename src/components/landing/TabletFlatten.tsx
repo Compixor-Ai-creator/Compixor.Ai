@@ -98,7 +98,7 @@ export default function TabletFlatten({ children }: { children?: ReactNode }) {
             loop
             playsInline
             autoPlay
-            preload="auto"
+            preload="metadata"
             disablePictureInPicture
             controlsList="nodownload noplaybackrate noremoteplayback"
             onContextMenu={(e) => e.preventDefault()}
