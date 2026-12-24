@@ -61,7 +61,7 @@ test('1. Tool Page Schemas: SoftwareApplication, FAQPage (12 utility FAQs), Brea
   assert.strictEqual(toolBreadcrumb.itemListElement[2].name, 'Full DP Maker');
 });
 
-test('2. Blog Page Schemas: BlogPosting, HowTo (5 steps), FAQPage (12 informational FAQs), BreadcrumbList', () => {
+test('2. Blog Page Schemas: BlogPosting, FAQPage (12 informational FAQs), BreadcrumbList (NO HowTo Schema)', () => {
   const blogSlug = 'how-to-set-full-dp-on-whatsapp-without-cropping';
   const blog = getBlogBySlug(blogSlug);
   assert.ok(blog, 'Blog post with canonical slug exists');
