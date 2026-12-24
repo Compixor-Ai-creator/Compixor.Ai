@@ -290,25 +290,6 @@ export default function BlogPostPage({ params }: PageProps) {
     ],
   };
 
-  const howToSchema =
-    blog.content.steps && blog.content.steps.length > 0
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'HowTo',
-          name: blog.title,
-          description: blog.metaDescription,
-          image: blog.thumbnail
-            ? `${SITE_URL}${blog.thumbnail}`
-            : `${SITE_URL}/brand/logo-512.png`,
-          step: blog.content.steps.map((s) => ({
-            '@type': 'HowToStep',
-            position: s.stepNumber,
-            name: s.title,
-            text: s.description,
-          })),
-        }
-      : null;
-
   const webAppSchema = (() => {
     if (blog.slug === 'passport-size-photo-maker-online-free') {
       return {
@@ -434,12 +415,6 @@ export default function BlogPostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      {howToSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-        />
-      )}
       {webAppSchema && (
         <script
           type="application/ld+json"

@@ -9,7 +9,7 @@ import CompetitorAlternativePage, {
 
 const PAGE_URL = `${SITE_URL}/ilovepdf-alternative`;
 const PAGE_TITLE =
-  'Free iLovePDF Alternative With No File Limit (Zero Upload) | Compixor AI';
+  'Free iLovePDF Alternative No Limits | Compixor';
 const PAGE_DESCRIPTION =
   'Need an iLovePDF alternative without task caps or 15MB file limits? Run PDF compress, merge, split, OCR, and Word tools in your browser with zero sign-up.';
 

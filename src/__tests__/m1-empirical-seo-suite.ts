@@ -6,13 +6,13 @@ import { getBlogBySlug } from '../lib/blogsData';
 import fs from 'fs';
 import path from 'path';
 
-test('1. Tool Page Schemas: SoftwareApplication, HowTo (6 steps), FAQPage (12 utility FAQs), BreadcrumbList', () => {
+test('1. Tool Page Schemas: SoftwareApplication, FAQPage (12 utility FAQs), BreadcrumbList', () => {
   const toolSlug: ToolSlug = 'full-dp-maker';
   const tool = seoConfig[toolSlug];
   assert.ok(tool, 'full-dp-maker configuration exists');
 
   const toolSchemas = getToolSchemas(toolSlug);
-  assert.strictEqual(toolSchemas.length, 4, 'getToolSchemas returns exactly 4 schemas');
+  assert.strictEqual(toolSchemas.length, 3, 'getToolSchemas returns exactly 3 schemas');
 
   // 1.1 SoftwareApplication / WebApplication Schema
   const webApp = toolSchemas.find((s) => {
@@ -35,17 +35,10 @@ test('1. Tool Page Schemas: SoftwareApplication, HowTo (6 steps), FAQPage (12 ut
   assert.ok(webApp.operatingSystem, 'operatingSystem is defined');
   assert.ok(webApp.applicationCategory, 'applicationCategory is defined');
 
-  // 1.2 HowTo Schema (6 steps)
+  // 1.2 HowTo Schema (0 steps - SHOULD NOT EXIST)
   const toolHowTo = toolSchemas.find((s) => s['@type'] === 'HowTo');
-  assert.ok(toolHowTo, 'HowTo schema exists for tool');
-  assert.ok(Array.isArray(toolHowTo.step), 'HowTo schema has steps array');
-  assert.strictEqual(toolHowTo.step.length, 6, 'Tool HowTo has exactly 6 steps');
-  toolHowTo.step.forEach((st: any, idx: number) => {
-    assert.strictEqual(st['@type'], 'HowToStep');
-    assert.strictEqual(st.position, idx + 1);
-    assert.ok(st.name && st.name.length > 0, `Step ${idx + 1} name is non-empty`);
-    assert.ok(st.text && st.text.length > 0, `Step ${idx + 1} text is non-empty`);
-  });
+  assert.strictEqual(toolHowTo, undefined, 'HowTo schema should NOT exist for tool');
+
 
   // 1.3 FAQPage Schema (12 utility FAQs)
   const toolFaq = toolSchemas.find((s) => s['@type'] === 'FAQPage');

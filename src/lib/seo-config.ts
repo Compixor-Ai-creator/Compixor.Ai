@@ -503,7 +503,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     icon: Eraser,
     title: 'Remove Watermark from PDF Free Online',
     description:
-      'Remove watermark from PDF free online. Delete DRAFT, SAMPLE and other watermarks from your PDF in your browser.',
+      'Remove watermark from PDF free online. Delete DRAFT, SAMPLE and other watermarks from your PDF in your browser. Private and client-side.',
     canonicalUrl: `${BASE_URL}/tools/remove-watermark`,
     primaryKeyword: 'remove watermark from pdf free',
     searchIntent:
@@ -625,7 +625,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     icon: Lock,
     title: 'Protect PDF with Password – AES-256 Encryption',
     description:
-      'Protect a PDF with a password using AES-256 encryption. The file is encrypted in your browser, so it is not uploaded.',
+      'Password-protect PDFs with AES-256 encryption. Encrypted in your browser — never uploaded. Restrict editing, printing, and copying of your PDF.',
     canonicalUrl: `${BASE_URL}/tools/protect-pdf`,
     primaryKeyword: 'password protect pdf online free',
     searchIntent:
@@ -853,7 +853,7 @@ export const seoConfig: Record<ToolSlug, ToolSeoData> = {
     icon: FileArchive,
     title: 'Compress Word Document – Reduce DOCX Size',
     description:
-      'Compress Word documents and reduce Word file size by downscaling the images inside your DOCX. Runs in your browser.',
+      'Compress Word documents and reduce Word file size by downscaling the images inside your DOCX. Runs in your browser. Private, client-side, and free online.',
     canonicalUrl: `${BASE_URL}/tools/word-compressor`,
     primaryKeyword: 'compress word document online free',
     searchIntent:
@@ -1840,7 +1840,7 @@ export function getToolSchemas(slug: ToolSlug): Record<string, any>[] {
     ],
   };
 
-  return [webAppSchema, faqSchema, howToSchema, breadcrumbSchema];
+  return [webAppSchema, faqSchema, breadcrumbSchema];
 }
 
 /**

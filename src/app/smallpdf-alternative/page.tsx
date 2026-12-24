@@ -9,7 +9,7 @@ import CompetitorAlternativePage, {
 
 const PAGE_URL = `${SITE_URL}/smallpdf-alternative`;
 const PAGE_TITLE =
-  'Free Smallpdf Alternative Without Daily Limits (No Upload) | Compixor AI';
+  'Free Smallpdf Alternative No Limits | Compixor';
 const PAGE_DESCRIPTION =
   "Looking for sites like Smallpdf with no 2-task daily limit? Use Compixor AI's 12 free PDF, Word, and image tools locally in your browser—no upload, no sign-up.";
 
